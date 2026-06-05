@@ -175,7 +175,7 @@ export const tocNodes = [
       theme: `partnership`,
       label: `Industry & Policy Network Engagement`,
       description:
-        `Engagement in industry and policy networks to advance responsible investment norms, promote an enabling investment environment, and support Switzerland\'s contribution to international development finance under the IC Strategy 2025--28.`,
+        `Engagement in industry and policy networks to advance responsible investment norms, promote an enabling investment environment, and support Switzerland's contribution to international development finance under the IC Strategy 2025--28.`,
       assumptions: [
         `Policy environment supports fund formation, capital mobility, and financial sector development.`,
         `Switzerland's IC mandate provides a stable and credible institutional framework.`,
@@ -438,7 +438,7 @@ export const tocNodes = [
         `Fund managers and FIs applying gender and other inclusion criteria in their investment processes, due diligence, and portfolio monitoring. Includes 2X Challenge criteria, gender-disaggregated reporting, and inclusion of rural and low-income client segments.`,
       assumptions: [
         `Fund managers actively apply and report on gender-lens criteria.`,
-        `Complementary training and non-financial services enhance women\'s entrepreneurial capacity.`,
+        `Complementary training and non-financial services enhance women's entrepreneurial capacity.`,
       ],
       risks: [
         `Persistent structural barriers (collateral, mobility, social norms) limit effective reach.`,
@@ -721,7 +721,7 @@ export const tocNodes = [
       ],
       assumptions: [
         `Social and legal norms allow women to access employment and financial services.`,
-        `Complementary training and non-financial services enhance women\'s capacity and confidence.`,
+        `Complementary training and non-financial services enhance women's capacity and confidence.`,
       ],
       risks: [
         `Persistent structural barriers (collateral, mobility, social norms) limit effective reach.`,
@@ -763,7 +763,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `Sustainable & Inclusive Economic Growth and Decent Work`,
       description:
-        `Long-term, sustainable, and inclusive economic growth accompanied by decent work -- SIFEM\'s primary development objective. Increased enterprise productivity, formalisation, and job quality expand household incomes and local tax bases. Contributes directly to Switzerland\'s IC Strategy pillar on sustainable economic development and SDG 8.`,
+        `Long-term, sustainable, and inclusive economic growth accompanied by decent work -- SIFEM's primary development objective. Increased enterprise productivity, formalisation, and job quality expand household incomes and local tax bases. Contributes directly to Switzerland's IC Strategy pillar on sustainable economic development and SDG 8.`,
       sdgs: [1, 8, 9, 10, 17],
     },
   },
@@ -776,7 +776,7 @@ export const tocNodes = [
       theme: `climate`,
       label: `Low-Carbon & Climate-Resilient Economies`,
       description:
-        `Economies transitioning to low-carbon pathways with enhanced climate resilience. Adoption of clean technologies, renewable energy, and resilient practices reduces emissions and vulnerability. Aligns with Switzerland\'s climate finance commitments under the Paris Agreement and the Federal Council\'s climate strategy.`,
+        `Economies transitioning to low-carbon pathways with enhanced climate resilience. Adoption of clean technologies, renewable energy, and resilient practices reduces emissions and vulnerability. Aligns with Switzerland's climate finance commitments under the Paris Agreement and the Federal Council's climate strategy.`,
       sdgs: [7, 11, 12, 13, 15],
     },
   },
@@ -789,7 +789,7 @@ export const tocNodes = [
       theme: `social`,
       label: `Reduced Social & Gender Inequalities`,
       description:
-        `Inclusive and gender-smart finance improves access to essential services, smooths economic shocks, and reduces structural barriers facing women, youth, and low-income populations. Contributes to Switzerland\'s IC objective of reduced inequality and human development.`,
+        `Inclusive and gender-smart finance improves access to essential services, smooths economic shocks, and reduces structural barriers facing women, youth, and low-income populations. Contributes to Switzerland's IC objective of reduced inequality and human development.`,
       sdgs: [1, 3, 4, 5, 10],
     },
   },
