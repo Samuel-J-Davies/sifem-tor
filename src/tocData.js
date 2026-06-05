@@ -712,7 +712,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `social`,
-      label: `Women's Economic Participation Strengthened\`,
+      label: `Women's Economic Participation Strengthened`,
       description:
         "Women's entrepreneurship and participation in the formal economy strengthened. More women access formal employment, start or expand enterprises, and build financial assets through gender-smart financial services and inclusive workplace policies.",
       evidence: [
