@@ -807,6 +807,7 @@ export const tocEdges = [
   { id: "e-nfi1-eco2", source: "inp-nfi-1", target: "out-eco-2", type: "smoothstep" },
   { id: "e-nfi1-eco3", source: "inp-nfi-1", target: "out-eco-3", type: "smoothstep" },
   { id: "e-nfi1-cli2", source: "inp-nfi-1", target: "out-cli-2", type: "smoothstep" },
+  { id: "e-fi1-cli3",  source: "inp-fi-1",  target: "out-cli-3", type: "smoothstep" },
   { id: "e-nfi1-soc2", source: "inp-nfi-1", target: "out-soc-2", type: "smoothstep" },
   { id: "e-nfi2-cc1",  source: "inp-nfi-2", target: "out-cc-1",  type: "smoothstep" },
   { id: "e-nfi2-soc3", source: "inp-nfi-2", target: "out-soc-3", type: "smoothstep" },
