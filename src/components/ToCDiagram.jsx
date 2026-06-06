@@ -1,268 +1,208 @@
-import { useState, useCallback, useMemo, useEffect, useRef } from 'react'
+import { useState } from 'react'
 import {
-  ReactFlow, Controls, Background, BackgroundVariant,
-  useNodesState, useEdgesState, useReactFlow, Panel,
-} from '@xyflow/react'
-import { ToCNode } from './ToCNode'
+  TrendingUp, Leaf, Users, Banknote, GraduationCap, Handshake,
+  ChevronRight, Layers,
+} from 'lucide-react'
 import { SidePanel } from './SidePanel'
-import { getLayoutedElements } from '../utils/layout'
-import { tocNodes, tocEdges, THEME_CONFIG } from '../tocData'
+import {
+  THEME, LANES, TIERS, INPUT_CATEGORIES, ECOSYSTEM, IMPACT_SDGS, buildCell, SUMMARY,
+} from '../tocContent'
 
-const nodeTypes = { tocNode: ToCNode }
+const ICONS = { TrendingUp, Leaf, Users, Banknote, GraduationCap, Handshake }
 
-// The three strategic objectives, plus a full-system overview.
 const OBJECTIVES = [
-  { key: 'all',      label: 'Overview',               color: '#0E2D5C', goal: null },
-  { key: 'economic', label: 'Economic Opportunities', color: THEME_CONFIG.economic.color, goal: 'Sustainable & inclusive economic growth and decent work' },
-  { key: 'climate',  label: 'Climate Change',         color: THEME_CONFIG.climate.color,  goal: 'Low-carbon & climate-resilient economies' },
-  { key: 'social',   label: 'Social Responsibility',  color: THEME_CONFIG.social.color,   goal: 'Reduced social & gender inequalities' },
+  { key: 'all',      label: 'Overview',               goal: null },
+  { key: 'economic', label: 'Economic Opportunities', goal: 'Sustainable & inclusive economic growth and decent work' },
+  { key: 'climate',  label: 'Climate Change',         goal: 'Low-carbon & climate-resilient economies' },
+  { key: 'social',   label: 'Social Responsibility',  goal: 'Reduced social & gender inequalities' },
 ]
 
-const TIERS = [
-  { key: 'input',   label: 'Inputs'   },
-  { key: 'output',  label: 'Outputs'  },
-  { key: 'outcome', label: 'Outcomes' },
-  { key: 'impact',  label: 'Impact'   },
-]
-
-const TIER_COLORS = {
-  input:   '#0E2D5C',
-  output:  '#1A5448',
-  outcome: '#2D7A4F',
-  impact:  '#1A3A28',
+// CSS-var style helper for a theme
+const themeVars = (key) => {
+  const t = THEME[key]
+  return { '--accent': t.accent, '--tint': t.tint, '--tint-strong': t.tintStrong }
 }
 
-const defaultEdgeOptions = {
-  type: 'smoothstep',
-  style: { stroke: '#cbd5e1', strokeWidth: 1.5 },
-  animated: false,
-}
-
-const HEADER_H   = 64
-const SELECTOR_H = 54
-const TOP_CHROME = HEADER_H + SELECTOR_H
-
-// Which nodes are visible for a given objective.
-// Inputs are always shown (shared foundation). Ecosystem / cross-cutting
-// outputs are always shown (option a). Otherwise match the objective theme.
-function getVisibleNodeIds(objective) {
-  if (objective === 'all') return null // everything
-  const ids = new Set()
-  for (const node of tocNodes) {
-    const { tier, theme } = node.data
-    if (tier === 'input' || theme === 'ecosystem' || theme === objective) {
-      ids.add(node.id)
-    }
-  }
-  return ids
-}
+// column index in the grid for a tier (1=inputs, 2=lane-tag, 3=output, 4=outcome, 5=impact)
+const TIER_COL = { output: 3, outcome: 4, impact: 5 }
 
 export function ToCDiagram() {
-  const [objective, setObjective]       = useState('all')
-  const [selectedNode, setSelectedNode] = useState(null)
-  const [legendOpen, setLegendOpen]     = useState(true)
-  const { fitView } = useReactFlow()
-  const firstRun = useRef(true)
+  const [objective, setObjective] = useState('all')
+  const [cell, setCell] = useState(null)
 
-  // Filter + lay out whenever the objective changes.
-  const { nodes: layoutedNodes, edges: layoutedEdges } = useMemo(() => {
-    const visibleIds = getVisibleNodeIds(objective)
-    const fNodes = visibleIds ? tocNodes.filter(n => visibleIds.has(n.id)) : tocNodes
-    const fEdges = visibleIds
-      ? tocEdges.filter(e => visibleIds.has(e.source) && visibleIds.has(e.target))
-      : tocEdges
-    return getLayoutedElements(fNodes, fEdges)
-  }, [objective])
-
-  const [nodes, setNodes, onNodesChange] = useNodesState(layoutedNodes)
-  const [edges, setEdges, onEdgesChange] = useEdgesState(layoutedEdges)
-
-  // Sync nodes/edges on layout change, then re-centre the view.
-  useEffect(() => {
-    setNodes(layoutedNodes)
-    setEdges(layoutedEdges)
-    setSelectedNode(null)
-    const duration = firstRun.current ? 0 : 450
-    firstRun.current = false
-    // double rAF so React Flow has measured the new nodes before fitting
-    let raf2
-    const raf1 = window.requestAnimationFrame(() => {
-      raf2 = window.requestAnimationFrame(() =>
-        fitView({ padding: 0.14, duration })
-      )
-    })
-    return () => {
-      window.cancelAnimationFrame(raf1)
-      if (raf2) window.cancelAnimationFrame(raf2)
-    }
-  }, [layoutedNodes, layoutedEdges, setNodes, setEdges, fitView])
-
-  const onNodeClick = useCallback((_, node) => setSelectedNode(node), [])
-  const onPaneClick = useCallback(() => setSelectedNode(null), [])
-
+  const dimLane = (laneKey) => objective !== 'all' && objective !== laneKey
   const active = OBJECTIVES.find(o => o.key === objective)
 
-  return (
-    <div style={{ width: '100vw', height: '100vh', fontFamily: 'Inter, sans-serif' }}>
+  let delay = 0
+  const nextDelay = () => (delay += 45)
 
-      {/* Main header */}
-      <div style={{
-        position: 'absolute', top: 0, left: 0, right: 0, height: HEADER_H, zIndex: 11,
-        background: '#0E2D5C', color: '#fff',
-        display: 'flex', alignItems: 'center', padding: '0 24px', gap: '14px',
-        boxShadow: '0 1px 0 rgba(0,0,0,0.08)',
-      }}>
-        <div style={{
-          width: '34px', height: '34px', background: '#3A7A48',
-          borderRadius: '50%', flexShrink: 0,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-          <span style={{ color: '#fff', fontSize: '18px', fontWeight: 700, lineHeight: 1 }}>+</span>
-        </div>
+  // open side panel for a lane cell
+  const openLane = (laneKey, tierKey) => setCell(buildCell(laneKey, tierKey))
+  // open side panel for an input category
+  const openInput = (cat) => setCell({
+    kind: 'input', title: cat.title, tierLabel: 'Input', laneName: 'Shared foundation',
+    themeKey: 'input', summary: cat.summary, nodes: cat.nodes, sdgs: [],
+  })
+  // open side panel for an ecosystem band
+  const openEco = (tierKey) => {
+    const e = ECOSYSTEM[tierKey]
+    setCell({
+      kind: 'eco', title: e.title, tierLabel: tierKey === 'output' ? 'Output · Cross-cutting' : 'Outcome · Cross-cutting',
+      laneName: 'Cross-cutting', themeKey: 'ecosystem', summary: e.summary, nodes: e.nodes, sdgs: [],
+    })
+  }
+
+  return (
+    <div className="app">
+      {/* Header */}
+      <div className="topbar">
+        <div className="brand-mark">+</div>
         <div>
-          <div style={{ fontSize: '15px', fontWeight: 700, letterSpacing: '-0.01em' }}>
-            SIFEM Theory of Change 2025–28
-          </div>
-          <div style={{ fontSize: '11.5px', opacity: 0.65, marginTop: '1px' }}>
-            Choose a strategic objective to trace its pathway, or view the full system
-          </div>
+          <div className="brand-title">SIFEM &mdash; Theory of Change 2025&ndash;28</div>
+          <div className="brand-sub">How SIFEM&rsquo;s activities and inputs create development impact across three strategic objectives</div>
         </div>
       </div>
 
-      {/* Objective selector bar */}
-      <div style={{
-        position: 'absolute', top: HEADER_H, left: 0, right: 0, height: SELECTOR_H, zIndex: 11,
-        background: '#ffffff', borderBottom: '1px solid #e2e8f0',
-        display: 'flex', alignItems: 'center', gap: '16px', padding: '0 24px',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.04)',
-      }}>
-        <span style={{
-          fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em',
-          textTransform: 'uppercase', color: '#94a3b8', flexShrink: 0,
-        }}>
-          Pathway
-        </span>
-
-        {/* Segmented control */}
-        <div style={{
-          display: 'inline-flex', background: '#f1f5f9',
-          borderRadius: '9px', padding: '3px', gap: '2px', flexShrink: 0,
-        }}>
-          {OBJECTIVES.map(obj => {
-            const isActive = obj.key === objective
-            return (
-              <button
-                key={obj.key}
-                onClick={() => setObjective(obj.key)}
-                style={{
-                  background: isActive ? obj.color : 'transparent',
-                  color: isActive ? '#fff' : '#475569',
-                  border: 'none',
-                  borderRadius: '6px',
-                  padding: '6px 14px',
-                  fontSize: '13px',
-                  fontWeight: 600,
-                  fontFamily: 'Inter, sans-serif',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  transition: 'background 0.15s ease, color 0.15s ease',
-                  boxShadow: isActive ? '0 1px 3px rgba(0,0,0,0.18)' : 'none',
-                }}
-                onMouseEnter={e => { if (!isActive) e.currentTarget.style.background = '#e2e8f0' }}
-                onMouseLeave={e => { if (!isActive) e.currentTarget.style.background = 'transparent' }}
-              >
-                {obj.label}
-              </button>
-            )
-          })}
+      {/* Objective selector */}
+      <div className="selector">
+        <span className="selector-eyebrow">Pathway</span>
+        <div className="seg" role="tablist">
+          {OBJECTIVES.map(o => (
+            <button
+              key={o.key}
+              className="seg-btn"
+              data-active={o.key === objective}
+              data-key={o.key}
+              onClick={() => setObjective(o.key)}
+            >
+              {o.label}
+            </button>
+          ))}
         </div>
-
-        {/* Contextual goal descriptor */}
         {active?.goal && (
-          <div style={{
-            fontSize: '12px', color: '#64748b', fontStyle: 'italic',
-            overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-            minWidth: 0,
-          }}>
-            <span style={{ color: active.color, fontWeight: 700, fontStyle: 'normal' }}>→ </span>
-            {active.goal}
-          </div>
+          <span className="selector-goal">
+            <b style={{ color: THEME[objective].accent }}>&rarr;&nbsp;</b>{active.goal}
+          </span>
         )}
       </div>
 
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        nodeTypes={nodeTypes}
-        onNodeClick={onNodeClick}
-        onPaneClick={onPaneClick}
-        nodesDraggable={false}
-        nodesConnectable={false}
-        elementsSelectable={true}
-        fitView
-        fitViewOptions={{ padding: 0.14 }}
-        defaultEdgeOptions={defaultEdgeOptions}
-        style={{ paddingTop: TOP_CHROME }}
-        proOptions={{ hideAttribution: true }}
-      >
-        <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#e2e8f0" />
-        <Controls position="bottom-left" showInteractive={false}
-          style={{ marginBottom: '24px', marginLeft: '24px' }} />
+      {/* Matrix */}
+      <div className="matrix-scroll">
+        <div className="matrix">
 
-        {/* Legend */}
-        <Panel position="bottom-right" style={{ marginBottom: '24px', marginRight: '24px' }}>
-          <div style={{
-            background: 'rgba(255,255,255,0.97)', border: '1px solid #e2e8f0',
-            borderRadius: '10px', boxShadow: '0 2px 8px rgba(0,0,0,0.07)', overflow: 'hidden',
-          }}>
-            <button
-              onClick={() => setLegendOpen(o => !o)}
-              style={{
-                width: '100%', background: 'none', border: 'none', cursor: 'pointer',
-                padding: '9px 14px', display: 'flex', justifyContent: 'space-between',
-                alignItems: 'center', borderBottom: legendOpen ? '1px solid #f1f5f9' : 'none',
-              }}
-            >
-              <span style={{ fontSize: '10px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#64748b' }}>
-                Legend
-              </span>
-              <span style={{ fontSize: '12px', color: '#94a3b8' }}>{legendOpen ? '▾' : '▸'}</span>
-            </button>
+          {/* Row 1 — tier headers */}
+          <div className="thead inputs-h" style={{ gridColumn: 1, gridRow: 1 }}>Activities &amp; Inputs</div>
+          <div className="thead" style={{ gridColumn: 2, gridRow: 1 }} />
+          {TIERS.map(t => (
+            <div key={t.key} className="thead" style={{ gridColumn: TIER_COL[t.key], gridRow: 1 }}>{t.label}</div>
+          ))}
 
-            {legendOpen && (
-              <div style={{ padding: '10px 14px 12px' }}>
-                <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: '7px' }}>
-                  Tier
+          {/* Inputs panel — column 1, rows 2-5 */}
+          <div className="inputs-panel" style={themeVars('input')}>
+            <div className="inputs-head">Shared foundation</div>
+            {INPUT_CATEGORIES.map(cat => {
+              const Icon = ICONS[cat.icon]
+              return (
+                <div key={cat.key} className="input-card" onClick={() => openInput(cat)}>
+                  <div className="input-ic"><Icon size={18} strokeWidth={1.9} /></div>
+                  <div className="input-title">{cat.title}</div>
+                  <div className="input-text">{cat.summary}</div>
                 </div>
-                {TIERS.map(({ key, label }) => (
-                  <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
-                    <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: TIER_COLORS[key], flexShrink: 0 }} />
-                    <span style={{ fontSize: '12px', color: '#374151', fontWeight: 500 }}>{label}</span>
-                  </div>
-                ))}
-
-                <div style={{ height: '1px', background: '#f1f5f9', margin: '10px 0 8px' }} />
-
-                <div style={{ fontSize: '9px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#94a3b8', marginBottom: '7px' }}>
-                  Theme
-                </div>
-                {Object.entries(THEME_CONFIG).map(([key, { label, color }]) => (
-                  <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
-                    <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: color, flexShrink: 0 }} />
-                    <span style={{ fontSize: '11px', color: '#374151' }}>{label}</span>
-                  </div>
-                ))}
-              </div>
-            )}
+              )
+            })}
+            <ChevronRight className="flow-into" size={22} strokeWidth={2.2} />
           </div>
-        </Panel>
-      </ReactFlow>
 
-      {selectedNode && (
-        <SidePanel node={selectedNode} onClose={() => setSelectedNode(null)} />
+          {/* Row 2 — cross-cutting ecosystem */}
+          <div className="crosscut-tag" style={{ gridColumn: 2, gridRow: 2 }}>
+            <Layers className="ic" size={18} strokeWidth={1.9} />
+            Cross-cutting
+          </div>
+          {['output', 'outcome'].map(tk => (
+            <div
+              key={tk}
+              className="cell eco"
+              style={{ gridColumn: TIER_COL[tk], gridRow: 2, ...themeVars('ecosystem'), '--delay': `${nextDelay()}ms` }}
+              onClick={() => openEco(tk)}
+            >
+              <div className="cell-eyebrow"><span className="cell-dot" />{ECOSYSTEM[tk].title}</div>
+              <div className="cell-text">{ECOSYSTEM[tk].summary}</div>
+              {tk === 'output' && <ChevronRight className="chevron" size={18} strokeWidth={2.2} />}
+            </div>
+          ))}
+
+          {/* Rows 3-5 — the three lanes */}
+          {LANES.map((lane, i) => {
+            const row = 3 + i
+            const Icon = ICONS[lane.icon]
+            const dimmed = dimLane(lane.key)
+            return (
+              <FragmentLane
+                key={lane.key}
+                lane={lane}
+                Icon={Icon}
+                row={row}
+                dimmed={dimmed}
+                openLane={openLane}
+                nextDelay={nextDelay}
+              />
+            )
+          })}
+        </div>
+      </div>
+
+      {cell && <SidePanel cell={cell} onClose={() => setCell(null)} />}
+    </div>
+  )
+}
+
+function FragmentLane({ lane, Icon, row, dimmed, openLane, nextDelay }) {
+  const sdgs = IMPACT_SDGS[lane.key]
+  return (
+    <>
+      {/* lane tag (column 2) */}
+      <div className={`lane-tag${dimmed ? ' dim' : ''}`} style={{ gridColumn: 2, gridRow: row, ...themeVars(lane.key), '--delay': `${nextDelay()}ms` }}>
+        <div className="lane-badge"><Icon size={20} strokeWidth={1.9} /></div>
+        <div>
+          <div className="lane-name">{lane.label}</div>
+          {lane.sublabel && <div className="lane-sub">{lane.sublabel}</div>}
+        </div>
+      </div>
+
+      {/* output */}
+      <LaneCell lane={lane} tier="output" row={row} dimmed={dimmed} openLane={openLane} nextDelay={nextDelay} />
+      {/* outcome */}
+      <LaneCell lane={lane} tier="outcome" row={row} dimmed={dimmed} openLane={openLane} nextDelay={nextDelay} />
+      {/* impact */}
+      <LaneCell lane={lane} tier="impact" row={row} dimmed={dimmed} openLane={openLane} nextDelay={nextDelay} sdgs={sdgs} />
+    </>
+  )
+}
+
+function LaneCell({ lane, tier, row, dimmed, openLane, nextDelay, sdgs }) {
+  const key = `${lane.key}-${tier}`
+  const text = SUMMARY[key]
+  const isImpact = tier === 'impact'
+  return (
+    <div
+      className={`cell lane${isImpact ? ' impact' : ''}${dimmed ? ' dim' : ''}`}
+      style={{ gridColumn: TIER_COL[tier], gridRow: row, ...themeVars(lane.key), '--delay': `${nextDelay()}ms` }}
+      onClick={() => openLane(lane.key, tier)}
+    >
+      {isImpact ? (
+        <>
+          <div className="cell-eyebrow"><span className="cell-dot" />Impact</div>
+          <div className="cell-title">{text}</div>
+          {sdgs && (
+            <div className="sdg-row">
+              {sdgs.map(n => <span key={n} className="sdg-chip">SDG&nbsp;{n}</span>)}
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="cell-text">{text}</div>
       )}
+      {tier !== 'impact' && <ChevronRight className="chevron" size={18} strokeWidth={2.2} />}
     </div>
   )
 }
