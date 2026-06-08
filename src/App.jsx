@@ -1,5 +1,5 @@
-import { ToCDiagram } from './components/ToCDiagram'
+import ToCExperience from './components/ToCExperience'
 
 export default function App() {
-  return <ToCDiagram />
+  return <ToCExperience />
 }
