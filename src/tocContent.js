@@ -28,9 +28,9 @@ const byId = id => tocNodes.find(n => n.id === id)
 
 // ── Pathways (the three strategic objectives) ────────────────────────────────
 export const PATH = {
-  economic: { name: `Economic Opportunities`, sub: `& Decent Jobs`,              icon: `TrendingUp`, accent: `#2f6ea5`, tint: `#eef4fb`, tintStrong: `#dde9f7`, ink: `#1f4a73` },
-  climate:  { name: `Climate Change`,          sub: `& Environmental Protection`, icon: `Leaf`,       accent: `#40926b`, tint: `#edf5f1`, tintStrong: `#d7ece1`, ink: `#1d4a36` },
-  social:   { name: `Social Responsibility`,   sub: ``,                           icon: `Users`,      accent: `#9c7f57`, tint: `#f5f2ec`, tintStrong: `#e9e1d3`, ink: `#5c4a2f` },
+  economic: { name: `Economic Opportunities`, sub: `& Decent Jobs`,              icon: `TrendingUp`, accent: `#2f6ea5`, accentDark: `#245a86`, tint: `#eef4fb`, tintStrong: `#dde9f7`, ink: `#1f4a73` },
+  climate:  { name: `Climate Change`,          sub: `& Environmental Protection`, icon: `Leaf`,       accent: `#40926b`, accentDark: `#347a59`, tint: `#edf5f1`, tintStrong: `#d7ece1`, ink: `#1d4a36` },
+  social:   { name: `Social Responsibility`,   sub: ``,                           icon: `Users`,      accent: `#9c7f57`, accentDark: `#836a47`, tint: `#f5f2ec`, tintStrong: `#e9e1d3`, ink: `#5c4a2f` },
 }
 export const ORDER = [`economic`, `climate`, `social`]
 
