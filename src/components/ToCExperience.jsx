@@ -88,7 +88,7 @@ function PathwaySelect({ onChoose }) {
 function Journey({ pathway, stage, dir, onGo, onNext, onPrev, onBack }) {
   const p = PATH[pathway]
   const Ic = ICONS[p.icon]
-  const themeStyle = { '--accent': p.accent, '--tint': p.tint, '--tint-strong': p.tintStrong, '--accent-ink': p.ink }
+  const themeStyle = { '--accent': p.accent, '--accent-dark': p.accentDark, '--tint': p.tint, '--tint-strong': p.tintStrong, '--accent-ink': p.ink }
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [stage])
   useEffect(() => {
