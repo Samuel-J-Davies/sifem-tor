@@ -81,3 +81,21 @@ export const SDG_LABELS = {
 
 export const nodesFor = (tier, theme) => pick(tier, theme)
 export const nodeById = byId
+
+// ── Monitoring indicators (from PPT slide 13), mapped to OUTPUT nodes only.
+// The slide groups indicators by theme; the genuinely output-level ones are
+// attached here. Outcome/impact-level indicators (jobs created, revenues,
+// GHG reduced, beneficiaries, etc.) are held back for those tiers.
+export const INDICATORS = {
+  'out-eco-1': [`Number of SMEs financed (via funds and FIs)`, `Volume and number of investments deployed`],
+  'out-eco-2': [`Employees trained, disaggregated by gender`],
+  'out-eco-3': [`Share of permanent jobs`, `Voluntary and involuntary turnover rate, by gender`],
+  'out-eco-4': [`Private capital mobilised; ratio of private to SIFEM capital (OECD methodology)`, `Number of co-investors participating in investments`, `Transactions or funds raised with third-party participation`],
+  'out-cli-1': [`Volume and number of climate-aligned investments`, `Number of financial institutions offering green finance products`],
+  'out-cli-2': [`Share of investments with a climate resilience strategy`],
+  'out-cli-3': [`Renewable energy capacity installed`, `Clean energy produced`],
+  'out-soc-1': [`Number and volume of micro and SME loans`, `Clients reached, including women, rural and smallholders`, `Clients offered financial-literacy training`],
+  'out-soc-2': [`Number of gender-smart or inclusive products offered`, `Women-led SMEs financed (number and volume)`],
+  'out-soc-3': [`Share of funds and FIs applying gender criteria (2X)`],
+  'out-cc-1': [`Number of LPAC seats held`, `Number of fund managers and FIs receiving TA support`],
+}
