@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   TrendingUp, Leaf, Users, Banknote, GraduationCap, Handshake,
   ChevronRight, ChevronLeft, ArrowRight, ArrowDown, Layers, Trophy, RotateCcw,
 } from 'lucide-react'
 import {
   LOGO, SDG, PATH, ORDER, STAGES, INPUT_CATEGORIES, SUMMARY, ECOSYSTEM,
-  TRANSITIONS, IMPACT_SDGS, SDG_LABELS, nodesFor,
+  TRANSITIONS, IMPACT_SDGS, SDG_LABELS, INDICATORS, nodesFor,
 } from '../tocContent'
 
 const ICONS = { TrendingUp, Leaf, Users, Banknote, GraduationCap, Handshake }
@@ -26,12 +26,11 @@ function TopBar() {
 export default function ToCExperience() {
   const [pathway, setPathway] = useState(null)
   const [stage, setStage] = useState(0)
-  const [dir, setDir] = useState('right')
 
-  const choose = (k) => { setPathway(k); setStage(0); setDir('right') }
-  const goStage = (i) => { if (i === stage) return; setDir(i > stage ? 'right' : 'left'); setStage(i) }
-  const next = () => { if (stage < 3) { setDir('right'); setStage(stage + 1) } else { setPathway(null) } }
-  const prev = () => { if (stage > 0) { setDir('left'); setStage(stage - 1) } }
+  const choose = (k) => { setPathway(k); setStage(0) }
+  const goStage = (i) => { if (i !== stage) setStage(i) }
+  const next = () => { if (stage < 3) setStage(stage + 1); else setPathway(null) }
+  const prev = () => { if (stage > 0) setStage(stage - 1) }
 
   if (!pathway) {
     return <div className="app"><TopBar /><PathwaySelect onChoose={choose} /></div>
@@ -40,7 +39,7 @@ export default function ToCExperience() {
     <div className="app">
       <TopBar />
       <Journey
-        pathway={pathway} stage={stage} dir={dir}
+        pathway={pathway} stage={stage}
         onGo={goStage} onNext={next} onPrev={prev} onBack={() => setPathway(null)}
       />
     </div>
@@ -85,7 +84,7 @@ function PathwaySelect({ onChoose }) {
   )
 }
 
-function Journey({ pathway, stage, dir, onGo, onNext, onPrev, onBack }) {
+function Journey({ pathway, stage, onGo, onNext, onPrev, onBack }) {
   const p = PATH[pathway]
   const Ic = ICONS[p.icon]
   const themeStyle = { '--accent': p.accent, '--accent-dark': p.accentDark, '--tint': p.tint, '--tint-strong': p.tintStrong, '--accent-ink': p.ink }
@@ -127,7 +126,7 @@ function Journey({ pathway, stage, dir, onGo, onNext, onPrev, onBack }) {
       </div>
 
       <div className="stage-wrap">
-        <div key={stage} className={`stage-content ${dir === 'left' ? 'enter-left' : 'enter-right'}`}>
+        <div key={stage} className="stage-content">
           <StageView pathway={pathway} index={stage} />
         </div>
       </div>
@@ -153,6 +152,45 @@ function Journey({ pathway, stage, dir, onGo, onNext, onPrev, onBack }) {
   )
 }
 
+// Horizontal, scroll-snapping row of cards with arrow controls.
+function CardRow({ children }) {
+  const ref = useRef(null)
+  const [st, setSt] = useState({ left: false, right: false })
+  const update = () => {
+    const el = ref.current
+    if (!el) return
+    setSt({ left: el.scrollLeft > 4, right: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 })
+  }
+  useEffect(() => {
+    update()
+    const el = ref.current
+    if (el) el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      if (el) el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const by = (dx) => ref.current?.scrollBy({ left: dx, behavior: 'smooth' })
+  const scrollable = st.left || st.right
+  return (
+    <div className={`cardrow-wrap${scrollable ? ' scrollable' : ''}`}>
+      {scrollable && (
+        <button className="cardrow-arrow left" onClick={() => by(-360)} disabled={!st.left} aria-label="Scroll left">
+          <ChevronLeft size={18} strokeWidth={2.4} />
+        </button>
+      )}
+      <div className="cardrow" ref={ref}>{children}</div>
+      {scrollable && (
+        <button className="cardrow-arrow right" onClick={() => by(360)} disabled={!st.right} aria-label="Scroll right">
+          <ChevronRight size={18} strokeWidth={2.4} />
+        </button>
+      )}
+    </div>
+  )
+}
+
 function StageView({ pathway, index }) {
   const st = STAGES[index]
   const tier = st.key
@@ -168,9 +206,9 @@ function StageView({ pathway, index }) {
         {eyebrow}
         <h2 className="stage-h">{st.title}</h2>
         <p className="stage-lead">{SUMMARY['input']}</p>
-        <div className="steps-list">
-          {INPUT_CATEGORIES.map(c => <InputCategoryCard key={c.key} cat={c} />)}
-        </div>
+        <CardRow>
+          {INPUT_CATEGORIES.map((c, i) => <InputCategoryCard key={c.key} cat={c} i={i} />)}
+        </CardRow>
         <TransitionBlock pathway={pathway} index={index} />
       </>
     )
@@ -210,62 +248,58 @@ function StageView({ pathway, index }) {
       {eyebrow}
       <h2 className="stage-h">{st.title}</h2>
       <p className="stage-lead">{SUMMARY[`${pathway}-${tier}`]}</p>
-      <div className="steps-list">
-        {list.map(n => <StepCard key={n.id} node={n} />)}
-        {eco.node && <StepCard node={eco.node} cross />}
-      </div>
+      <CardRow>
+        {list.map((n, i) => <StepCard key={n.id} node={n} i={i} />)}
+        {eco.node && <StepCard node={eco.node} cross i={list.length} />}
+      </CardRow>
       <TransitionBlock pathway={pathway} index={index} />
     </>
   )
 }
 
-function InputCategoryCard({ cat }) {
+function InputCategoryCard({ cat, i = 0 }) {
   const [open, setOpen] = useState(false)
   const count = cat.nodes.length
   return (
-    <div className="scard">
-      <div className="scard-top">
-        <span className="scard-mark" style={{ background: 'var(--navy)' }} />
-        <div style={{ flex: 1 }}>
-          <h3 className="scard-name">{cat.title}</h3>
-          <p className="scard-desc">{cat.summary}</p>
-          <div className="toggles">
-            <button className="tg" data-open={open} onClick={() => setOpen(o => !o)}>
-              <Layers size={13} strokeWidth={1.9} /> {count} underlying input{count > 1 ? 's' : ''}
-            </button>
-          </div>
-          <div className={`detail${open ? ' open' : ''}`} style={{ marginTop: 13 }}>
-            {cat.nodes.map(n => <StepCard key={n.id} node={n} />)}
-          </div>
-        </div>
+    <div className="scard" style={{ '--i': i }}>
+      <span className="scard-mark" style={{ background: 'var(--navy)' }} />
+      <h3 className="scard-name">{cat.title}</h3>
+      <p className="scard-desc">{cat.summary}</p>
+      <div className="toggles">
+        <button className="tg" data-open={open} onClick={() => setOpen(o => !o)}>
+          <Layers size={13} strokeWidth={1.9} /> {count} underlying input{count > 1 ? 's' : ''}
+        </button>
+      </div>
+      <div className={`detail${open ? ' open' : ''}`}>
+        <ul className="sublist">
+          {cat.nodes.map(n => <li key={n.id}><b>{n.data.label}.</b> {n.data.description}</li>)}
+        </ul>
       </div>
     </div>
   )
 }
 
-function StepCard({ node, cross }) {
+function StepCard({ node, cross, i = 0 }) {
   const d = node.data || {}
+  const indicators = INDICATORS[node.id]
   return (
-    <div className={`scard${cross ? ' cross' : ''}`}>
+    <div className={`scard${cross ? ' cross' : ''}`} style={{ '--i': i }}>
       {cross && <div className="clabel"><Layers size={13} strokeWidth={1.9} /> Cross-cutting &middot; runs across all pathways</div>}
-      <div className="scard-top">
-        <span className="scard-mark" />
-        <div style={{ flex: 1 }}>
-          <h3 className="scard-name">{d.label}</h3>
-          {d.description && <p className="scard-desc">{d.description}</p>}
-          <DetailToggles data={d} />
-        </div>
-      </div>
+      <span className="scard-mark" />
+      <h3 className="scard-name">{d.label}</h3>
+      {d.description && <p className="scard-desc">{d.description}</p>}
+      <DetailToggles data={d} indicators={indicators} />
     </div>
   )
 }
 
-function DetailToggles({ data }) {
+function DetailToggles({ data, indicators }) {
   const [open, setOpen] = useState({})
   const sets = [
     ['evidence', 'Evidence', data.evidence],
     ['assume', 'Assumptions', data.assumptions],
     ['risk', 'Impact risks', data.risks],
+    ['indicator', 'Indicators', indicators],
   ].filter(([, , items]) => items && items.length)
   if (!sets.length) return null
   return (
@@ -273,7 +307,7 @@ function DetailToggles({ data }) {
       <div className="toggles">
         {sets.map(([cls, label, items]) => (
           <button
-            key={cls} className={`tg${cls === 'risk' ? ' risk' : ''}`}
+            key={cls} className={`tg ${cls}`}
             data-open={!!open[cls]}
             onClick={() => setOpen(o => ({ ...o, [cls]: !o[cls] }))}
           >
@@ -283,8 +317,8 @@ function DetailToggles({ data }) {
       </div>
       {sets.map(([cls, label, items]) => (
         <div key={cls} className={`detail${open[cls] ? ' open' : ''}`}>
-          <div className={`mini-h${cls === 'risk' ? ' risk' : ''}`}>{label}</div>
-          <ul className={cls}>{items.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          <div className={`mini-h ${cls}`}>{label}</div>
+          <ul className={cls}>{items.map((x, k) => <li key={k}>{x}</li>)}</ul>
         </div>
       ))}
     </>
