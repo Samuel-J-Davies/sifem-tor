@@ -175,18 +175,18 @@ function CardRow({ children }) {
   const by = (dx) => ref.current?.scrollBy({ left: dx, behavior: 'smooth' })
   const scrollable = st.left || st.right
   return (
-    <div className={`cardrow-wrap${scrollable ? ' scrollable' : ''}`}>
+    <div className="cardrow-wrap">
       {scrollable && (
-        <button className="cardrow-arrow left" onClick={() => by(-360)} disabled={!st.left} aria-label="Scroll left">
-          <ChevronLeft size={18} strokeWidth={2.4} />
-        </button>
+        <div className="cardrow-controls">
+          <button className="cardrow-arrow" onClick={() => by(-360)} disabled={!st.left} aria-label="Scroll left">
+            <ChevronLeft size={18} strokeWidth={2.4} />
+          </button>
+          <button className="cardrow-arrow" onClick={() => by(360)} disabled={!st.right} aria-label="Scroll right">
+            <ChevronRight size={18} strokeWidth={2.4} />
+          </button>
+        </div>
       )}
       <div className="cardrow" ref={ref}>{children}</div>
-      {scrollable && (
-        <button className="cardrow-arrow right" onClick={() => by(360)} disabled={!st.right} aria-label="Scroll right">
-          <ChevronRight size={18} strokeWidth={2.4} />
-        </button>
-      )}
     </div>
   )
 }
@@ -266,7 +266,7 @@ function InputCategoryCard({ cat, i = 0 }) {
       <h3 className="scard-name">{cat.title}</h3>
       <p className="scard-desc">{cat.summary}</p>
       <div className="toggles">
-        <button className="tg" data-open={open} onClick={() => setOpen(o => !o)}>
+        <button className="tg inputs" data-open={open} onClick={() => setOpen(o => !o)}>
           <Layers size={13} strokeWidth={1.9} /> {count} underlying input{count > 1 ? 's' : ''}
         </button>
       </div>
