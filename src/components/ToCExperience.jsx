@@ -262,7 +262,6 @@ function InputCategoryCard({ cat, i = 0 }) {
   const count = cat.nodes.length
   return (
     <div className="scard" style={{ '--i': i }}>
-      <span className="scard-mark" style={{ background: 'var(--navy)' }} />
       <h3 className="scard-name">{cat.title}</h3>
       <p className="scard-desc">{cat.summary}</p>
       <div className="toggles">
@@ -285,7 +284,6 @@ function StepCard({ node, cross, i = 0 }) {
   return (
     <div className={`scard${cross ? ' cross' : ''}`} style={{ '--i': i }}>
       {cross && <div className="clabel"><Layers size={13} strokeWidth={1.9} /> Cross-cutting &middot; runs across all pathways</div>}
-      <span className="scard-mark" />
       <h3 className="scard-name">{d.label}</h3>
       {d.description && <p className="scard-desc">{d.description}</p>}
       <DetailToggles data={d} indicators={indicators} />
