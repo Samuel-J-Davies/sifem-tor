@@ -73,7 +73,7 @@ button{font-family:var(--font)}
 .cardrow-arrow{width:34px;height:34px;border:1px solid var(--hair);background:#fff;color:var(--ink-soft);cursor:pointer;display:grid;place-items:center;border-radius:0;transition:background .15s,border-color .15s,opacity .15s}
 .cardrow-arrow:hover{background:#f6f8fa;border-color:#cfd8de}
 .cardrow-arrow:disabled{opacity:.25;cursor:not-allowed}
-.cardrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-right:calc(50% - 50vw);padding:6px 24px 18px 1px;scrollbar-width:none}
+.cardrow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(50% - 50vw);padding:6px calc(50vw - 50%) 18px;scroll-padding-inline:calc(50vw - 50%);scrollbar-width:none}
 .cardrow::-webkit-scrollbar{display:none}
 
 /* cards */
