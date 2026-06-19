@@ -5,7 +5,7 @@ import {
 } from 'lucide-react'
 import {
   LOGO, SDG, PATH, ORDER, STAGES, INPUT_CATEGORIES, SUMMARY, ECOSYSTEM,
-  TRANSITIONS, IMPACT_SDGS, SDG_LABELS, INDICATORS, nodesFor,
+  TRANSITIONS, IMPACT_SDGS, SDG_LABELS, INDICATORS, INPUT_INDICATORS, nodesFor,
 } from '../tocContent'
 
 const ICONS = { TrendingUp, Leaf, Users, Banknote, GraduationCap, Handshake }
@@ -225,9 +225,6 @@ function StageView({ pathway, index }) {
           <div className="crown"><Trophy size={28} strokeWidth={1.9} /></div>
           <h2>{SUMMARY[`${pathway}-impact`]}</h2>
         </div>
-        {d.description && (
-          <p className="stage-lead" style={{ textAlign: 'center', maxWidth: 580, marginLeft: 'auto', marginRight: 'auto' }}>{d.description}</p>
-        )}
         <div className="impact-hero">
           <div className="sdgs">
             {IMPACT_SDGS[pathway].map(n => (
@@ -258,22 +255,35 @@ function StageView({ pathway, index }) {
 }
 
 function InputCategoryCard({ cat, i = 0 }) {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState({})
   const count = cat.nodes.length
+  const indicators = INPUT_INDICATORS[cat.key]
+  const toggle = (k) => setOpen(o => ({ ...o, [k]: !o[k] }))
   return (
     <div className="scard" style={{ '--i': i }}>
       <h3 className="scard-name">{cat.title}</h3>
       <p className="scard-desc">{cat.summary}</p>
       <div className="toggles">
-        <button className="tg inputs" data-open={open} onClick={() => setOpen(o => !o)}>
+        <button className="tg inputs" data-open={!!open.inputs} onClick={() => toggle('inputs')}>
           <Layers size={13} strokeWidth={1.9} /> {count} underlying input{count > 1 ? 's' : ''}
         </button>
+        {indicators && indicators.length > 0 && (
+          <button className="tg indicator" data-open={!!open.indicator} onClick={() => toggle('indicator')}>
+            Indicators <span className="n">{indicators.length}</span>
+          </button>
+        )}
       </div>
-      <div className={`detail${open ? ' open' : ''}`}>
+      <div className={`detail${open.inputs ? ' open' : ''}`}>
         <ul className="sublist">
           {cat.nodes.map(n => <li key={n.id}><b>{n.data.label}.</b> {n.data.description}</li>)}
         </ul>
       </div>
+      {indicators && indicators.length > 0 && (
+        <div className={`detail${open.indicator ? ' open' : ''}`}>
+          <div className="mini-h indicator">Indicators</div>
+          <ul className="indicator">{indicators.map((x, k) => <li key={k}>{x}</li>)}</ul>
+        </div>
+      )}
     </div>
   )
 }
@@ -283,7 +293,7 @@ function StepCard({ node, cross, i = 0 }) {
   const indicators = INDICATORS[node.id]
   return (
     <div className={`scard${cross ? ' cross' : ''}`} style={{ '--i': i }}>
-      {cross && <div className="clabel"><Layers size={13} strokeWidth={1.9} /> Cross-cutting &middot; runs across all pathways</div>}
+      {cross && <div className="clabel"><Layers size={13} strokeWidth={1.9} /> Cross-cutting: Ecosystem building &middot; runs across all pathways</div>}
       <h3 className="scard-name">{d.label}</h3>
       {d.description && <p className="scard-desc">{d.description}</p>}
       <DetailToggles data={d} indicators={indicators} />

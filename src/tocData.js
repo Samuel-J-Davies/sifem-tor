@@ -39,7 +39,7 @@ export const tocNodes = [
       theme: `financial`,
       label: `Long-term Capital Provision`,
       description:
-        `Provision of long-term, additional capital -- equity, debt, and mezzanine -- to funds and financial institutions with limited commercial financing. Capital is structured to be catalytic and market-building in developing markets, provided through fund managers to expand investment capacity and strengthen the local private-asset management ecosystem, and directly to financial institutions to increase liquidity for SMEs, households, and priority sectors.`,
+        `Provision of long-term, additional capital (equity, debt, mezzanine) to funds and financial institutions with limited commercial financing, structured to be market-building in developing markets. Capital is provided through fund managers to expand investment capacity and strengthen the local private-asset management ecosystem, and directly to financial institutions to increase liquidity for micro and small businesses, households and priority sectors.`,
       assumptions: [
         `SIFEM's capital addresses real financing gaps and mobilises private co-investment without crowding out commercial funding.`,
         `Fund managers and FIs have governance, systems, and commitment to implement ESG, climate, and gender standards once supported.`,
@@ -63,7 +63,7 @@ export const tocNodes = [
       theme: `financial`,
       label: `Private Capital Mobilisation`,
       description:
-        `Mobilisation of private capital through co-investment and risk-sharing structures, to generate a multiplier effect consistent with Switzerland's IC mandate to leverage public capital. SIFEM's presence as a DFI co-investor reduces perceived risk for commercial investors.`,
+        `Mobilisation of private capital through co-investment and risk-sharing structures, to generate a multiplier effect consistent with Switzerland's IC mandate to leverage public capital.`,
       assumptions: [
         `Risk-adjusted returns are sufficient to attract commercial co-investors.`,
         `Private investors respond to signalling effects from SIFEM and other DFIs.`,
@@ -87,7 +87,7 @@ export const tocNodes = [
       theme: `nonfinancial`,
       label: `Technical Assistance & Capacity Building`,
       description:
-        `Technical assistance and capacity building for fund managers and financial institutions to enhance governance, operational performance, gender and climate integration, and risk management. TA is demand-driven and targeted to clear institutional needs.`,
+        `Technical assistance and capacity building for fund managers and financial institutions to enhance governance, operational performance, gender and climate integration, and risk management.`,
       assumptions: [
         `Technical assistance is demand-driven and targeted to clear institutional needs.`,
         `Local fund managers and FIs have capacity to absorb TA and apply improved practices.`,
@@ -109,7 +109,7 @@ export const tocNodes = [
       theme: `nonfinancial`,
       label: `ESG & Impact Standards Promotion`,
       description:
-        `Promotion of ESG and impact management standards, aligned with EDFI-harmonised criteria and IFC Performance Standards. Active governance and engagement through fund advisory committees, including E&S committees, and structured monitoring of ESG and impact performance.`,
+        `Promotion of ESG and impact management standards, aligned with EDFI-harmonised criteria and IFC Performance Standards, with active governance and engagement through fund advisory committees, including E&S committees, and structured monitoring of ESG and impact performance.`,
       assumptions: [
         `DFIs maintain coordinated standards and co-investment strategies.`,
         `Policy environment supports fund formation, capital mobility, and financial sector development.`,
@@ -130,7 +130,7 @@ export const tocNodes = [
       theme: `nonfinancial`,
       label: `Knowledge Transfer & Data Sharing`,
       description:
-        `Annual standardised impact reporting and knowledge transfer initiatives to advance measurement, learning, and accountability across the portfolio. Harmonised IMM practices improve transparency and comparability across investments.`,
+        `Knowledge transfer and data sharing, including annual standardised impact reporting.`,
       assumptions: [
         `Data and reporting systems are sufficiently robust to generate reliable evidence.`,
         `Knowledge sharing creates spillover effects beyond direct investees.`,
@@ -154,7 +154,7 @@ export const tocNodes = [
       theme: `partnership`,
       label: `DFI & Impact Investor Collaboration`,
       description:
-        `Collaboration with peer DFIs and impact investors using shared standards and joint approaches that align incentives and reduce perceived risks for private investors. SIFEM's contribution is catalytic and complementary, relying on coordinated action with peers to generate the scale needed to reach broader development objectives.`,
+        `Collaboration with peer DFIs and impact investors using shared standards and joint approaches that align incentives and reduce perceived risks for private investors.`,
       assumptions: [
         `DFIs maintain coordinated standards and co-investment strategies.`,
         `Private investors respond to signalling effects from SIFEM and other DFIs.`,
@@ -175,7 +175,7 @@ export const tocNodes = [
       theme: `partnership`,
       label: `Industry & Policy Network Engagement`,
       description:
-        `Engagement in industry and policy networks to advance responsible investment norms, promote an enabling investment environment, and support Switzerland's contribution to international development finance under the IC Strategy 2025--28.`,
+        `Engagement in industry and policy networks to advance responsible investment norms, promote an enabling investment environment and support Switzerland's contribution to international development finance.`,
       assumptions: [
         `Policy environment supports fund formation, capital mobility, and financial sector development.`,
         `Switzerland's IC mandate provides a stable and credible institutional framework.`,
@@ -199,7 +199,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `Capital Deployed to SMEs & Enterprises`,
       description:
-        `Capital deployed through fund managers and financial intermediaries to SMEs and growth-oriented enterprises in developing markets. This includes equity, debt, and mezzanine instruments channelled through the portfolio to high-impact sectors.`,
+        `Capital deployed through fund managers and financial intermediaries to SMEs and growth-oriented enterprises in developing countries. This includes equity, debt, and mezzanine instruments channelled through the portfolio to high-impact sectors.`,
       evidence: [
         `Finance drives SME growth: Access to new credit increases MSME profits and enables formalisation and innovation. (IFC; Ziegler et al.)`,
         `SMEs create most jobs: SMEs provide roughly two-thirds of formal employment in developing countries and up to 80% in low-income economies. (ILO)`,
@@ -225,7 +225,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `Workers & Entrepreneurs Trained`,
       description:
-        `Workers and entrepreneurs trained or upskilled through capacity building programmes embedded in fund manager activities and TA initiatives. Training covers vocational skills, management practices, financial literacy, and entrepreneurship.`,
+        `Workers and entrepreneurs trained or upskilled, strengthening skills, employability, and business capabilities, including for women.`,
       evidence: [
         `Training is a key determinant of job quality and wage growth in small firms. (ILO)`,
         `Non-discrimination and fair-wage policies improve performance: Investing in fair wages, benefits, and worker protection yields higher productivity. (IFC)`,
@@ -250,7 +250,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `Labour & Management Standards Improved`,
       description:
-        `Investee enterprises implementing improved labour practices, worker protection standards, and management systems. Standards are aligned with IFC Performance Standards and EDFI principles, promoted through active portfolio engagement.`,
+        `Investee companies implementing improved labour practices and management systems, through stronger worker protection mechanisms, employee benefits, and responsive grievance management systems.`,
       evidence: [
         `Non-discrimination and fair-wage policies improve performance. (IFC)`,
         `Formalisation increases fiscal contribution: Formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%. (ADB)`,
@@ -267,32 +267,6 @@ export const tocNodes = [
       sdgs: [8],
     },
   },
-  {
-    id: `out-eco-4`,
-    type: `tocNode`,
-    position: { x: 0, y: 0 },
-    data: {
-      tier: `output`,
-      theme: `economic`,
-      label: `Private Capital Mobilised; GPs Strengthened`,
-      description:
-        `Private capital mobilised through SIFEM's anchor role, and general partners (GPs) equipped with greater operational and management capacity. Demonstration effects from SIFEM commitments reduce risk perception and attract additional commercial LPs.`,
-      evidence: [
-        `Anchor investments by DFIs materially improve fund viability, support first closes, and catalyse private capital. (IFC, DFI Working Group on Blended Finance)`,
-        `Demonstration effects from early-stage DFI commitments reduce risk perception and attract private LPs. (OECD, World Bank)`,
-      ],
-      assumptions: [
-        `Private investors respond to signalling effects from SIFEM and other DFIs.`,
-        `Local fund managers have capacity to absorb TA and scale operations.`,
-      ],
-      risks: [
-        `Insufficient mobilisation of private investors in higher-risk markets.`,
-        `Brain drain or turnover in fund manager teams reduces institutional strengthening.`,
-      ],
-      sdgs: [17],
-    },
-  },
-
   // ── OUTPUTS: CLIMATE ──────────────────────────────────────────────────────
 
   {
@@ -330,7 +304,7 @@ export const tocNodes = [
       theme: `climate`,
       label: `Climate Risk Assessment Integrated`,
       description:
-        `Fund managers and FIs integrating climate risk assessment into investment processes, including Paris alignment tools, green taxonomies, and climate scenario analysis. Reflects EDFI requirements and TCFD alignment.`,
+        `Fund managers and financial institutions integrate climate risk assessment into investment processes.`,
       evidence: [
         `Energy efficiency delivers near-term emissions and resilience gains: Efficiency improvements reduce energy intensity and curb energy bills and import dependence. (IEA)`,
         `Financial services support climate resilience: Credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks. (CGAP)`,
@@ -355,7 +329,7 @@ export const tocNodes = [
       theme: `climate`,
       label: `Renewable Energy Capacity Installed`,
       description:
-        `Renewable energy plants and clean infrastructure funded through SIFEM-backed infrastructure funds. Assets generate clean power, displace fossil fuels, and provide reliable energy access to underserved communities and enterprises.`,
+        `Renewable energy plants and clean infrastructure funded through SIFEM-backed financial intermediaries, generating clean energy and displacing fossil fuels.`,
       evidence: [
         `770 million people still lack electricity access, mostly in Asia and Africa. Renewable-energy capacity per capita in low-income countries is less than 5% of that in high-income economies.`,
         `Low-carbon investments create new business opportunities and diversify the economy. (World Bank)`,
@@ -384,7 +358,7 @@ export const tocNodes = [
       theme: `social`,
       label: `Access to Finance Expanded for Underserved Groups`,
       description:
-        `Expanding access to finance for underserved groups, including women, youth, rural populations, and low-income clients. Financial intermediaries in the portfolio reach previously excluded individuals and enterprises with credit, savings, payments, and insurance.`,
+        `Expanding access to finance for underserved groups, including women, youth, rural populations, and low-income clients.`,
       evidence: [
         `Access to accounts drives financial use and inclusion: Digital payments adoption rose from 35% and the gender gap in account ownership narrowed to 6 p.p. (World Bank)`,
         `Financial inclusion reduces inequality and boosts growth: Closing gender gaps in finance could raise GDP by up to 23%. (Čihák & Sahay)`,
@@ -410,7 +384,7 @@ export const tocNodes = [
       theme: `social`,
       label: `Gender-Smart & Inclusive Financial Products`,
       description:
-        `FIs launching gender-smart and inclusive financial products tailored to women's needs. Products include women-focused MSME lending, collateral-light instruments, digital wallets, and microinsurance with strong client-protection standards.`,
+        `Financial institutions launch gender-smart and inclusive financial products for micro and small businesses and households.`,
       evidence: [
         `Well-designed women-focused products perform better: lower default rates, stronger repayment. Women-led MSME outreach rises sharply where banks adopt tailored strategies. (IFC; We-Fi)`,
         `Gender equality accelerates macro growth: Countries with lower gender inequality achieve ~2 p.p. higher annual GDP growth. (Hakura et al.)`,
@@ -435,7 +409,7 @@ export const tocNodes = [
       theme: `social`,
       label: `Gender & Inclusion Criteria Applied`,
       description:
-        `Fund managers and FIs applying gender and other inclusion criteria in their investment processes, due diligence, and portfolio monitoring. Includes 2X Challenge criteria, gender-disaggregated reporting, and inclusion of rural and low-income client segments.`,
+        `Fund managers and financial institutions apply gender and other inclusion criteria in their investment processes and portfolio monitoring. Includes 2X Challenge criteria and gender-disaggregated reporting.`,
       assumptions: [
         `Fund managers actively apply and report on gender-lens criteria.`,
         `Complementary training and non-financial services enhance women's entrepreneurial capacity.`,
@@ -460,7 +434,7 @@ export const tocNodes = [
       label: `Fund Manager & FI Governance Strengthened`,
       metric: `Cross-cutting across all themes`,
       description:
-        `Fund managers and FIs strengthen governance, risk management and ESG practices across the portfolio. This cross-cutting output underpins all thematic pathways by raising the baseline quality of investment management and social/environmental performance.`,
+        `Fund manager and FI governance strengthened through technical assistance and the adoption of stronger ESG and impact management systems, governance structures, and reporting practices. This cross-cutting output underpins all thematic pathways by raising the baseline quality of investment management and social and environmental performance.`,
       evidence: [
         `Local fund manager capabilities correlate with deeper domestic capital markets and SME financing volume. (World Bank)`,
         `Harmonised IMM practices improve transparency and comparability across investments, reducing information asymmetry and supporting investor confidence. (OECD)`,
@@ -516,7 +490,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `More and Better Jobs Created and Sustained`,
       description:
-        `More and better jobs created and sustained across investee enterprises. Quality jobs deliver income, social protection, and career pathways -- particularly for young people in markets with high unemployment and informality.`,
+        `More and better jobs created and sustained across investee companies. Quality employment increases income opportunities and strengthens job security, including for women and young people.`,
       evidence: [
         `SMEs provide roughly two-thirds of formal employment in developing countries and up to 80% in low-income economies. (ILO)`,
         `Finance drives SME growth: Access to new credit increases MSME profits and enables formalisation and job creation. (IFC; Ziegler et al.)`,
@@ -541,7 +515,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `Working Conditions Improved`,
       description:
-        `Working conditions improved across investee portfolio companies through implementation of labour standards, fair wages, and worker protection policies. Improvements in health and safety, non-discrimination, and grievance mechanisms raise job quality.`,
+        `Working conditions improved across investee portfolio companies through implementation of labour standards, fair wages, inclusive workplaces, and career advancement opportunities, including for women.`,
       assumptions: [
         `Labour and management standards are effectively implemented and monitored.`,
         `Macroeconomic stability allows enterprises to consolidate improvements.`,
@@ -562,7 +536,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `Enterprises Grow and Formalise`,
       description:
-        `Enterprises grow and formalise, increasing productivity, turnover, and taxes paid. Formalisation improves access to credit, social protection, and export markets, contributing to broader structural economic development.`,
+        `Enterprises grow and formalise, increasing productivity, turnover, and taxes paid.`,
       evidence: [
         `Formalisation increases fiscal contribution: Formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%. (ADB)`,
         `Finance drives SME growth: Credit enables formalisation and innovation. (IFC)`,
@@ -587,7 +561,7 @@ export const tocNodes = [
       theme: `economic`,
       label: `Local Value Creation Increases`,
       description:
-        `Greater local value creation through SME expansion and linkages with local suppliers. As investee enterprises grow, they source from local supply chains, train local workers, and pay taxes, generating multiplier effects in the local economy.`,
+        `Greater local value creation through SME expansion and linkages with local suppliers, generating increased tax contributions.`,
       assumptions: [
         `Local supply chains have capacity to respond to increased enterprise demand.`,
         `Macro conditions support sustained enterprise investment.`,
@@ -611,7 +585,7 @@ export const tocNodes = [
       theme: `climate`,
       label: `Cleaner Technologies Adopted`,
       description:
-        `More businesses and consumers adopt cleaner and resource-efficient technologies through portfolio enterprises and FIs offering green products. Includes energy-efficient equipment, clean cooking, climate-smart agriculture, and circular economy solutions.`,
+        `More businesses and consumers adopt cleaner and resource-efficient technologies.`,
       evidence: [
         `Energy efficiency delivers near-term emissions and resilience gains. (IEA)`,
         `Green finance channels capital to low-carbon, circular, and resource-efficient projects. (IFC)`,
@@ -636,7 +610,7 @@ export const tocNodes = [
       theme: `climate`,
       label: `Expanded Access to Renewable Energy`,
       description:
-        `Expanded access to affordable, reliable, and renewable energy services for households and enterprises in underserved markets. Clean energy access enables productive use (agro-processing, cold chains, digital services) and displaces expensive fossil-fuel alternatives.`,
+        `Expanded access to affordable, reliable, and renewable energy services for SMEs and households in underserved markets.`,
       evidence: [
         `770 million people still lack electricity access, mostly in Asia and Africa. RE capacity per capita in low-income countries is less than 5% of high-income levels.`,
         `Low-carbon investments create new business opportunities and diversify the economy. (World Bank)`,
@@ -661,7 +635,7 @@ export const tocNodes = [
       theme: `climate`,
       label: `Just Transition to Low-Carbon Economies Supported`,
       description:
-        `Investments support a just transition to low-carbon and climate-resilient economies, balancing decarbonisation with social equity. Includes worker transition support, community benefit agreements, and climate-resilient livelihoods.`,
+        `Investments support a just transition to low-carbon and climate-resilient economies, balancing decarbonisation with social equity.`,
       evidence: [
         `Financial services support climate resilience: Credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks. (CGAP)`,
         `Low-carbon investments create new business opportunities and diversify the economy. (World Bank)`,
@@ -689,7 +663,7 @@ export const tocNodes = [
       theme: `social`,
       label: `Household Incomes Improve`,
       description:
-        `Household incomes improve through inclusive and sustainable enterprise growth. As enterprises grow and formalise, wages rise, employment becomes more stable, and financial inclusion enables households to invest in productive assets.`,
+        `Household incomes improve through inclusive and sustainable enterprise growth, increasing income opportunities, strengthening livelihoods, and enhancing household resilience through better employment and productive activities.`,
       evidence: [
         `Financial inclusion reduces inequality and boosts growth. (Čihák & Sahay)`,
         `Finance supports resilience and essential services: Credit, savings, and insurance allow households to absorb shocks and invest in health, education, and assets. (CGAP)`,
@@ -714,7 +688,7 @@ export const tocNodes = [
       theme: `social`,
       label: `Women's Economic Participation Strengthened`,
       description:
-        "Women's entrepreneurship and participation in the formal economy strengthened. More women access formal employment, start or expand enterprises, and build financial assets through gender-smart financial services and inclusive workplace policies.",
+        `Women's entrepreneurship and participation in the formal economy strengthened. More women access senior positions and build financial assets.`,
       evidence: [
         `Gender equality accelerates macro growth: Countries with lower gender inequality achieve ~2 p.p. higher annual GDP growth. (Hakura et al.)`,
         `Well-designed women-focused products perform better: lower default rates, stronger repayment. (IFC; We-Fi)`,
@@ -739,7 +713,7 @@ export const tocNodes = [
       theme: `social`,
       label: `Access to Essential Goods & Services Improved`,
       description:
-        `Improved access to affordable goods and services -- including health, education, and clean water -- for underserved populations. As incomes rise and enterprise ecosystems develop, affordability and availability of essential services improve.`,
+        `Improved access to affordable goods and services (e.g. health, education) for underserved populations.`,
       assumptions: [
         `Enterprise growth generates spillover effects on local service availability.`,
         `Financial inclusion enables households to invest in health and education.`,
@@ -800,7 +774,6 @@ export const tocEdges = [
   { id: "e-fi1-eco1",  source: "inp-fi-1", target: "out-eco-1", type: "smoothstep" },
   { id: "e-fi1-cli1",  source: "inp-fi-1", target: "out-cli-1", type: "smoothstep" },
   { id: "e-fi1-soc1",  source: "inp-fi-1", target: "out-soc-1", type: "smoothstep" },
-  { id: "e-fi2-eco4",  source: "inp-fi-2", target: "out-eco-4", type: "smoothstep" },
   { id: "e-fi2-cc2",   source: "inp-fi-2", target: "out-cc-2",  type: "smoothstep" },
 
   // ── Non-Financial Instruments → Outputs
@@ -815,7 +788,6 @@ export const tocEdges = [
   { id: "e-nfi3-cc2",  source: "inp-nfi-3", target: "out-cc-2",  type: "smoothstep" },
 
   // ── Partnership → Outputs
-  { id: "e-pc1-eco4",  source: "inp-pc-1", target: "out-eco-4", type: "smoothstep" },
   { id: "e-pc1-cc2",   source: "inp-pc-1", target: "out-cc-2",  type: "smoothstep" },
   { id: "e-pc2-cc1",   source: "inp-pc-2", target: "out-cc-1",  type: "smoothstep" },
   { id: "e-pc2-cc2",   source: "inp-pc-2", target: "out-cc-2",  type: "smoothstep" },
@@ -827,8 +799,6 @@ export const tocEdges = [
   { id: "e-eco2-oc2",  source: "out-eco-2", target: "oc-eco-2", type: "smoothstep" },
   { id: "e-eco3-oc2",  source: "out-eco-3", target: "oc-eco-2", type: "smoothstep" },
   { id: "e-eco3-oc3",  source: "out-eco-3", target: "oc-eco-3", type: "smoothstep" },
-  { id: "e-eco4-oc3",  source: "out-eco-4", target: "oc-eco-3", type: "smoothstep" },
-  { id: "e-eco4-oc4",  source: "out-eco-4", target: "oc-eco-4", type: "smoothstep" },
 
   // ── Climate Outputs → Outcomes
   { id: "e-cli1-oc1",  source: "out-cli-1", target: "oc-cli-1", type: "smoothstep" },

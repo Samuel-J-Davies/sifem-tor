@@ -82,20 +82,38 @@ export const SDG_LABELS = {
 export const nodesFor = (tier, theme) => pick(tier, theme)
 export const nodeById = byId
 
-// ── Monitoring indicators (from PPT slide 13), mapped to OUTPUT nodes only.
-// The slide groups indicators by theme; the genuinely output-level ones are
-// attached here. Outcome/impact-level indicators (jobs created, revenues,
-// GHG reduced, beneficiaries, etc.) are held back for those tiers.
+// ── Monitoring indicators (SIFEM ToC indicator mapping). Indicator sets are
+// drawn from the SIFEM reporting templates and investment records and mapped to
+// the input categories and the output/outcome nodes of each pathway.
+export const INPUT_INDICATORS = {
+  financial:    [`SIFEM commitments by instrument`, `Commitments to LDCs and priority countries`, `Commitments to climate targets`, `Commitments to gender/inclusion criteria (2X)`],
+  nonfinancial: [`Number of LPAC/advisory committee seats`, `E&S/ESG committee participation`, `TA amount committed and projects approved`, `ESG/impact reporting completion`],
+  partnership:  [`Number of co-investing DFIs/MDBs`, `Number of private co-investors`, `SIFEM participation in relevant DFI/industry initiatives`],
+}
+
 export const INDICATORS = {
-  'out-eco-1': [`Number of SMEs financed (via funds and FIs)`, `Volume and number of investments deployed`],
-  'out-eco-2': [`Employees trained, disaggregated by gender`],
-  'out-eco-3': [`Share of permanent jobs`, `Voluntary and involuntary turnover rate, by gender`],
-  'out-eco-4': [`Private capital mobilised; ratio of private to SIFEM capital (OECD methodology)`, `Number of co-investors participating in investments`, `Transactions or funds raised with third-party participation`],
-  'out-cli-1': [`Volume and number of climate-aligned investments`, `Number of financial institutions offering green finance products`],
-  'out-cli-2': [`Share of investments with a climate resilience strategy`],
-  'out-cli-3': [`Renewable energy capacity installed`, `Clean energy produced`],
-  'out-soc-1': [`Number and volume of micro and SME loans`, `Clients reached, including women, rural and smallholders`, `Clients offered financial-literacy training`],
-  'out-soc-2': [`Number of gender-smart or inclusive products offered`, `Women-led SMEs financed (number and volume)`],
+  // Outputs
+  'out-eco-1': [`Number of enterprises financed`, `Number of SMEs financed`, `Number and value of SME loans outstanding`],
+  'out-eco-2': [`Employees trained, disaggregated by gender (number and hours)`],
+  'out-eco-3': [`Workers' grievance mechanism in place`, `Number of complaints through grievance mechanism`, `Employee benefits`],
+  'out-cli-1': [`Number and volume of climate-aligned investments`, `Number of FIs offering green finance products`, `Number and value of climate/green financing loans provided by FIs`],
+  'out-cli-2': [`Climate resilience strategy in place`, `Climate risk assessment integrated into investment/credit processes`],
+  'out-cli-3': [`Energy capacity installed`, `Type of energy`],
+  'out-soc-1': [`Clients reached, including rural, smallholder and low-income beneficiaries and women-owned/led enterprises`, `Client protection certification`, `Client complaints mechanism`, `Product design and delivery training`, `Number and value of micro loans`, `Number and value of SME loans`],
+  'out-soc-2': [`Products targeted to women`, `Number and value of loans to female and women-owned/led enterprise clients`, `Women-led SMEs financed`],
   'out-soc-3': [`Share of funds and FIs applying gender criteria (2X)`],
-  'out-cc-1': [`Number of LPAC seats held`, `Number of fund managers and FIs receiving TA support`],
+  'out-cc-1': [`Number of fund managers/FIs receiving TA`, `ESMS implemented or updated`, `ESG staff/responsible officer`, `Public ESG/impact reporting`, `Impact reporting completion rate`],
+
+  // Outcomes
+  'oc-eco-1': [`Jobs supported by type of contract, disaggregated by gender`, `Share of permanent employment`, `Youth employment`],
+  'oc-eco-2': [`Employee voluntary and involuntary turnover rate`, `Number of women in senior management positions`, `Number of women on boards`, `Women's career advancement initiative in place`, `Average employee wage`],
+  'oc-eco-3': [`Sales revenue`, `EBITDA`, `Net income`, `Retained earnings`],
+  'oc-eco-4': [`Tax and other governmental fees paid`],
+  'oc-cli-1': [`Wastewater treated`, `Sustainable management of natural resources`],
+  'oc-cli-2': [`Clean energy produced`],
+  'oc-cli-3': [`GHG emissions avoided`, `Scope 1, 2 and 3 emissions`, `Jobs supported in climate-aligned investments by contract type, disaggregated by gender`, `Share of permanent jobs in climate-aligned investments`, `Employees trained in climate-aligned investments`],
+  'oc-soc-1': [`Number of farmers reached`, `Food produced and/or processed`, `Employee wage`],
+  'oc-soc-2': [`Share of female ownership`, `Number of women founders`, `Number of women-led enterprises financed`, `Number of women on boards`],
+  'oc-soc-3': [`Number of beneficiaries of healthcare products/services`, `Number of healthcare and education facilities served`, `Number of students enrolled`],
+  'out-cc-2': [`Mobilisation ratio`, `Third-party capital raised`, `Number of co-investors`, `Funds reaching first close with SIFEM participation`, `Successor funds raised`, `Share of commitments to local/regional fund managers`],
 }
