@@ -201,8 +201,8 @@ export const tocNodes = [
       description:
         `Capital deployed through fund managers and financial intermediaries to SMEs and growth-oriented enterprises in developing countries. This includes equity, debt, and mezzanine instruments channelled through the portfolio to high-impact sectors.`,
       evidence: [
-        `Finance drives SME growth: Access to new credit increases MSME profits and enables formalisation and innovation. (IFC; Ziegler et al.)`,
-        `SMEs create most jobs: SMEs provide roughly two-thirds of formal employment in developing countries and up to 80% in low-income economies. (ILO)`,
+        { text: `Finance drives SME growth: access to new credit increases MSME profits and enables formalisation and innovation.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/653831510568517947/pdf/121264-WP-PUBLIC-MSMEReportFINAL.pdf` }, { label: `Ziegler et al.`, url: `https://www.jbs.cam.ac.uk/wp-content/uploads/2022/12/2022-ccaf-asean-access-to-digital-finance-study.pdf` }] },
+        { text: `SMEs create most jobs: SMEs provide roughly two-thirds of formal employment in developing countries and up to 80% in low-income economies.`, refs: [{ label: `ILO`, url: `https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_emp/%40emp_ent/%40ifp_seed/documents/publication/wcms_216909.pdf` }] },
       ],
       assumptions: [
         `SMEs use financing productively to expand and innovate.`,
@@ -227,8 +227,8 @@ export const tocNodes = [
       description:
         `Workers and entrepreneurs trained or upskilled, strengthening skills, employability, and business capabilities, including for women.`,
       evidence: [
-        `Training is a key determinant of job quality and wage growth in small firms. (ILO)`,
-        `Non-discrimination and fair-wage policies improve performance: Investing in fair wages, benefits, and worker protection yields higher productivity. (IFC)`,
+        { text: `Training is a key determinant of job quality and wage growth in small firms.`, refs: [{ label: `ILO`, url: `https://www.ilo.org/media/308391/download` }] },
+        { text: `Non-discrimination and fair-wage policies improve performance: investing in fair wages, benefits and worker protection yields higher productivity.`, refs: [{ label: `IFC`, url: `https://www.ifc.org/content/dam/ifc/doc/2023/inclusive-employment-advancing-economic-opportunities-at-bop.pdf` }] },
       ],
       assumptions: [
         `Training and technical support are relevant, applied, and sustained after delivery.`,
@@ -252,8 +252,8 @@ export const tocNodes = [
       description:
         `Investee companies implementing improved labour practices and management systems, through stronger worker protection mechanisms, employee benefits, and responsive grievance management systems.`,
       evidence: [
-        `Non-discrimination and fair-wage policies improve performance. (IFC)`,
-        `Formalisation increases fiscal contribution: Formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%. (ADB)`,
+        { text: `Non-discrimination and fair-wage policies improve performance.`, refs: [{ label: `IFC`, url: `https://www.ifc.org/content/dam/ifc/doc/2023/inclusive-employment-advancing-economic-opportunities-at-bop.pdf` }] },
+        { text: `Formalisation increases fiscal contribution: formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%.`, refs: [{ label: `ADB`, url: `https://www.adb.org/sites/default/files/publication/575101/adr-vol37no1-6-formalization-sme-tax-payments.pdf` }] },
       ],
       assumptions: [
         `Labour and management standards are effectively implemented by investees.`,
@@ -280,8 +280,8 @@ export const tocNodes = [
       description:
         `Capital channelled to climate-aligned projects, green infrastructure, renewable energy, and green finance products. This includes climate-smart agriculture, energy efficiency, circular economy solutions, and other climate-related investments.`,
       evidence: [
-        `Green finance channels capital to low-carbon, circular, and resource-efficient projects. (IFC)`,
-        `Annual clean-energy investment in EMDEs must more than triple from USD 770 billion to USD 2.8 trillion by early 2030s. (IEA)`,
+        { text: `Green finance channels capital to low-carbon, circular and resource-efficient projects.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/788041573021878350/pdf/Full-Report.pdf` }] },
+        { text: `Annual clean-energy investment in EMDEs must more than triple from USD 770 billion to USD 2.8 trillion by the early 2030s.`, refs: [{ label: `IEA`, url: `https://www.iea.org/news/iea-ifc-joint-report-calls-for-ramping-up-clean-energy-investments-in-emerging-and-developing-economies` }] },
       ],
       assumptions: [
         `Policy and regulation enable pipeline. Clear RE/EE targets and climate-risk disclosure standards allow projects to scale.`,
@@ -306,8 +306,8 @@ export const tocNodes = [
       description:
         `Fund managers and financial institutions integrate climate risk assessment into investment processes.`,
       evidence: [
-        `Energy efficiency delivers near-term emissions and resilience gains: Efficiency improvements reduce energy intensity and curb energy bills and import dependence. (IEA)`,
-        `Financial services support climate resilience: Credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks. (CGAP)`,
+        { text: `Energy efficiency delivers near-term emissions and resilience gains: efficiency improvements reduce energy intensity and curb energy bills and import dependence.`, refs: [{ label: `IEA`, url: `https://iea.blob.core.windows.net/assets/dfd9134f-12eb-4045-9789-9d6ab8d9fbf4/EnergyEfficiency2023.pdf` }] },
+        { text: `Financial services support climate resilience: credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks.`, refs: [{ label: `CGAP`, url: `https://documents1.worldbank.org/curated/en/099063025030518549/pdf/P178839-089a523b-d465-4d29-a5e8-d161cca40e39.pdf` }] },
       ],
       assumptions: [
         `Fund managers and FIs have capacity to implement climate-risk tools and taxonomy and report transparently.`,
@@ -331,8 +331,8 @@ export const tocNodes = [
       description:
         `Renewable energy plants and clean infrastructure funded through SIFEM-backed financial intermediaries, generating clean energy and displacing fossil fuels.`,
       evidence: [
-        `770 million people still lack electricity access, mostly in Asia and Africa. Renewable-energy capacity per capita in low-income countries is less than 5% of that in high-income economies.`,
-        `Low-carbon investments create new business opportunities and diversify the economy. (World Bank)`,
+        { text: `770 million people still lack electricity access, mostly in Asia and Africa, and renewable-energy capacity per capita in low-income countries is less than 5% of that in high-income economies.`, refs: [] },
+        { text: `Low-carbon investments create new business opportunities and diversify the economy.`, refs: [{ label: `World Bank`, url: `https://documents1.worldbank.org/curated/en/426851614809793867/pdf/Unlocking-Private-Sector-Investment-for-Low-Carbon-Transition-in-South-Africa-Assessing-Investment-Climate-for-Climate-Investments.pdf` }, { label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/investing-in-climate-for-growth-and-development_9ce9b093/16b7cbc7-en.pdf` }] },
       ],
       assumptions: [
         `Regulatory environment supports private infrastructure development.`,
@@ -360,8 +360,8 @@ export const tocNodes = [
       description:
         `Expanding access to finance for underserved groups, including women, youth, rural populations, and low-income clients.`,
       evidence: [
-        `Access to accounts drives financial use and inclusion: Digital payments adoption rose from 35% and the gender gap in account ownership narrowed to 6 p.p. (World Bank)`,
-        `Financial inclusion reduces inequality and boosts growth: Closing gender gaps in finance could raise GDP by up to 23%. (Čihák & Sahay)`,
+        { text: `Access to accounts drives financial use and inclusion: digital-payment adoption rose and the gender gap in account ownership narrowed to 6 p.p.`, refs: [{ label: `World Bank`, url: `https://www.worldbank.org/en/publication/globalfindex/brief/the-global-findex-database-2021-chapter-2-use-of-accounts` }] },
+        { text: `Financial inclusion reduces inequality and boosts growth: closing gender gaps in finance could raise GDP by up to 23%.`, refs: [{ label: `Cihak & Sahay`, url: `https://www.imf.org/-/media/Files/Publications/SDN/2020/English/SDNEA2020001.ashx` }] },
       ],
       assumptions: [
         `Financial products are appropriately designed, affordable, and supported by client protection standards.`,
@@ -386,8 +386,8 @@ export const tocNodes = [
       description:
         `Financial institutions launch gender-smart and inclusive financial products for micro and small businesses and households.`,
       evidence: [
-        `Well-designed women-focused products perform better: lower default rates, stronger repayment. Women-led MSME outreach rises sharply where banks adopt tailored strategies. (IFC; We-Fi)`,
-        `Gender equality accelerates macro growth: Countries with lower gender inequality achieve ~2 p.p. higher annual GDP growth. (Hakura et al.)`,
+        { text: `Well-designed women-focused products perform better, with lower default rates and stronger repayment, and women-led MSME outreach rises sharply where banks adopt tailored strategies.`, refs: [{ label: `IFC`, url: `https://www.ifc.org/content/dam/ifc/doc/2024/banking-on-women-who-trade-across-borders.pdf` }, { label: `We-Fi`, url: `https://we-fi.org/evidence-paper/` }] },
+        { text: `Gender equality accelerates macroeconomic growth: reducing gender inequality raises annual GDP per-capita growth.`, refs: [{ label: `Hakura et al.`, url: `https://www.imf.org/external/pubs/ft/wp/2016/wp16111.pdf` }] },
       ],
       assumptions: [
         `Intermediaries can segment clients, manage credit and conduct risk, and track inclusion outcomes.`,
@@ -436,8 +436,8 @@ export const tocNodes = [
       description:
         `Fund manager and FI governance strengthened through technical assistance and the adoption of stronger ESG and impact management systems, governance structures, and reporting practices. This cross-cutting output underpins all thematic pathways by raising the baseline quality of investment management and social and environmental performance.`,
       evidence: [
-        `Local fund manager capabilities correlate with deeper domestic capital markets and SME financing volume. (World Bank)`,
-        `Harmonised IMM practices improve transparency and comparability across investments, reducing information asymmetry and supporting investor confidence. (OECD)`,
+        { text: `Local fund-manager capabilities are associated with deeper domestic capital markets and greater SME financing volume.`, refs: [] },
+        { text: `Harmonised IMM practices improve transparency and comparability across investments, reducing information asymmetry and supporting investor confidence.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/12/towards-harmonised-management-and-measurement-of-impact_46e2f586/6c9891e9-en.pdf` }] },
       ],
       assumptions: [
         `Local fund managers and FIs have capacity to absorb TA and apply improved practices.`,
@@ -463,8 +463,8 @@ export const tocNodes = [
       description:
         `Local private fund manager and FI ecosystems strengthened, with more diversified and sustained capital flows to high-impact sectors. Demonstration effects and co-investment signals from SIFEM and peer DFIs reduce perceived risks and support first closes and fundraising by local managers.`,
       evidence: [
-        `Anchor investments by DFIs materially improve fund viability, support first closes, and catalyse private capital. (IFC, DFI Working Group on Blended Finance)`,
-        `Demonstration effects from early-stage DFI commitments reduce risk perception and attract private LPs. (OECD, World Bank)`,
+        { text: `Anchor investments by DFIs materially improve fund viability, support first closes and catalyse private capital.`, refs: [{ label: `IFC / DFI Blended Finance WG`, url: `https://www.ifc.org/content/dam/ifc/doc/mgrt/2023-03-dfi-bcf-joint-report.pdf` }] },
+        { text: `Demonstration effects from early-stage DFI commitments reduce risk perception and attract private LPs.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2018/01/making-blended-finance-work-for-the-sustainable-development-goals_g1g88c68/9789264288768-en.pdf` }, { label: `World Bank`, url: `https://documents1.worldbank.org/curated/en/099921401092428546/pdf/SECBOS188761f900d1a394150090aacfd53.pdf` }] },
       ],
       assumptions: [
         `Private investors respond to signalling effects from SIFEM and other DFIs.`,
@@ -492,8 +492,8 @@ export const tocNodes = [
       description:
         `More and better jobs created and sustained across investee companies. Quality employment increases income opportunities and strengthens job security, including for women and young people.`,
       evidence: [
-        `SMEs provide roughly two-thirds of formal employment in developing countries and up to 80% in low-income economies. (ILO)`,
-        `Finance drives SME growth: Access to new credit increases MSME profits and enables formalisation and job creation. (IFC; Ziegler et al.)`,
+        { text: `SMEs provide roughly two-thirds of formal employment in developing countries and up to 80% in low-income economies.`, refs: [{ label: `ILO`, url: `https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_emp/%40emp_ent/%40ifp_seed/documents/publication/wcms_216909.pdf` }] },
+        { text: `Finance drives SME growth: access to new credit increases MSME profits and enables formalisation and job creation.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/653831510568517947/pdf/121264-WP-PUBLIC-MSMEReportFINAL.pdf` }, { label: `Ziegler et al.`, url: `https://www.jbs.cam.ac.uk/wp-content/uploads/2022/12/2022-ccaf-asean-access-to-digital-finance-study.pdf` }] },
       ],
       assumptions: [
         `Market demand supports enterprise growth and job creation.`,
@@ -538,8 +538,8 @@ export const tocNodes = [
       description:
         `Enterprises grow and formalise, increasing productivity, turnover, and taxes paid.`,
       evidence: [
-        `Formalisation increases fiscal contribution: Formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%. (ADB)`,
-        `Finance drives SME growth: Credit enables formalisation and innovation. (IFC)`,
+        { text: `Formalisation increases fiscal contribution: formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%.`, refs: [{ label: `ADB`, url: `https://www.adb.org/sites/default/files/publication/575101/adr-vol37no1-6-formalization-sme-tax-payments.pdf` }] },
+        { text: `Finance drives SME growth: credit enables formalisation and innovation.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/653831510568517947/pdf/121264-WP-PUBLIC-MSMEReportFINAL.pdf` }] },
       ],
       assumptions: [
         `SMEs use financing productively to expand and innovate.`,
@@ -587,8 +587,8 @@ export const tocNodes = [
       description:
         `More businesses and consumers adopt cleaner and resource-efficient technologies.`,
       evidence: [
-        `Energy efficiency delivers near-term emissions and resilience gains. (IEA)`,
-        `Green finance channels capital to low-carbon, circular, and resource-efficient projects. (IFC)`,
+        { text: `Energy efficiency delivers near-term emissions and resilience gains.`, refs: [{ label: `IEA`, url: `https://iea.blob.core.windows.net/assets/dfd9134f-12eb-4045-9789-9d6ab8d9fbf4/EnergyEfficiency2023.pdf` }] },
+        { text: `Green finance channels capital to low-carbon, circular and resource-efficient projects.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/788041573021878350/pdf/Full-Report.pdf` }] },
       ],
       assumptions: [
         `Fund managers and FIs have capacity to implement climate-risk tools and taxonomy.`,
@@ -612,8 +612,8 @@ export const tocNodes = [
       description:
         `Expanded access to affordable, reliable, and renewable energy services for SMEs and households in underserved markets.`,
       evidence: [
-        `770 million people still lack electricity access, mostly in Asia and Africa. RE capacity per capita in low-income countries is less than 5% of high-income levels.`,
-        `Low-carbon investments create new business opportunities and diversify the economy. (World Bank)`,
+        { text: `770 million people still lack electricity access, and renewable-energy capacity per capita in low-income countries is less than 5% of that in high-income economies.`, refs: [] },
+        { text: `Low-carbon investments create new business opportunities and diversify the economy.`, refs: [{ label: `World Bank`, url: `https://documents1.worldbank.org/curated/en/426851614809793867/pdf/Unlocking-Private-Sector-Investment-for-Low-Carbon-Transition-in-South-Africa-Assessing-Investment-Climate-for-Climate-Investments.pdf` }, { label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/investing-in-climate-for-growth-and-development_9ce9b093/16b7cbc7-en.pdf` }] },
       ],
       assumptions: [
         `Policy and regulation enable pipeline; RE/EE targets are in place.`,
@@ -637,8 +637,8 @@ export const tocNodes = [
       description:
         `Investments support a just transition to low-carbon and climate-resilient economies, balancing decarbonisation with social equity.`,
       evidence: [
-        `Financial services support climate resilience: Credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks. (CGAP)`,
-        `Low-carbon investments create new business opportunities and diversify the economy. (World Bank)`,
+        { text: `Financial services support climate resilience: credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks.`, refs: [{ label: `CGAP`, url: `https://documents1.worldbank.org/curated/en/099063025030518549/pdf/P178839-089a523b-d465-4d29-a5e8-d161cca40e39.pdf` }] },
+        { text: `Low-carbon investments create new business opportunities and diversify the economy.`, refs: [{ label: `World Bank`, url: `https://documents1.worldbank.org/curated/en/426851614809793867/pdf/Unlocking-Private-Sector-Investment-for-Low-Carbon-Transition-in-South-Africa-Assessing-Investment-Climate-for-Climate-Investments.pdf` }, { label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/investing-in-climate-for-growth-and-development_9ce9b093/16b7cbc7-en.pdf` }] },
       ],
       assumptions: [
         `Investments are planned with community consultation and worker protections to realise just-transition benefits.`,
@@ -665,8 +665,8 @@ export const tocNodes = [
       description:
         `Household incomes improve through inclusive and sustainable enterprise growth, increasing income opportunities, strengthening livelihoods, and enhancing household resilience through better employment and productive activities.`,
       evidence: [
-        `Financial inclusion reduces inequality and boosts growth. (Čihák & Sahay)`,
-        `Finance supports resilience and essential services: Credit, savings, and insurance allow households to absorb shocks and invest in health, education, and assets. (CGAP)`,
+        { text: `Financial inclusion reduces inequality and boosts growth.`, refs: [{ label: `Cihak & Sahay`, url: `https://www.imf.org/-/media/Files/Publications/SDN/2020/English/SDNEA2020001.ashx` }] },
+        { text: `Finance supports resilience and essential services: credit, savings and insurance allow households to absorb shocks and invest in health, education and assets.`, refs: [{ label: `CGAP`, url: `https://www.cgap.org/sites/default/files/publications/FocusNote_ClimateSynthesis_Final.pdf` }] },
       ],
       assumptions: [
         `Wage and income gains are sustained over time and not offset by cost-of-living increases.`,
@@ -690,8 +690,8 @@ export const tocNodes = [
       description:
         `Women's entrepreneurship and participation in the formal economy strengthened. More women access senior positions and build financial assets.`,
       evidence: [
-        `Gender equality accelerates macro growth: Countries with lower gender inequality achieve ~2 p.p. higher annual GDP growth. (Hakura et al.)`,
-        `Well-designed women-focused products perform better: lower default rates, stronger repayment. (IFC; We-Fi)`,
+        { text: `Gender equality accelerates macroeconomic growth: reducing gender inequality raises annual GDP per-capita growth.`, refs: [{ label: `Hakura et al.`, url: `https://www.imf.org/external/pubs/ft/wp/2016/wp16111.pdf` }] },
+        { text: `Well-designed women-focused products perform better, with lower default rates and stronger repayment.`, refs: [{ label: `IFC`, url: `https://www.ifc.org/content/dam/ifc/doc/2024/banking-on-women-who-trade-across-borders.pdf` }, { label: `We-Fi`, url: `https://we-fi.org/evidence-paper/` }] },
       ],
       assumptions: [
         `Social and legal norms allow women to access employment and financial services.`,
@@ -738,6 +738,18 @@ export const tocNodes = [
       label: `Sustainable & Inclusive Economic Growth and Decent Work`,
       description:
         `Long-term, sustainable, and inclusive economic growth accompanied by decent work -- SIFEM's primary development objective. Increased enterprise productivity, formalisation, and job quality expand household incomes and local tax bases. Contributes directly to Switzerland's IC Strategy pillar on sustainable economic development and SDG 8.`,
+      evidence: [
+        { text: `Quality jobs enhance household income stability, resilience, inclusion and productivity, and are a driver of development.`, refs: [{ label: `World Bank`, url: `https://openknowledge.worldbank.org/entities/publication/c7bc435a-d635-5136-aacf-7cf0f5f3c6cf` }] },
+        { text: `More inclusive income growth, where gains are broadly shared, is linked with stronger, more sustainable economic performance.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/en/publications/in-it-together-why-less-inequality-benefits-all_9789264235120-en.html` }] },
+      ],
+      assumptions: [
+        `Growth benefits are broad-based, not captured by a narrow segment of firms or regions.`,
+        `Governments can capture tax revenues through effective administration.`,
+      ],
+      risks: [
+        `Weak tax systems prevent revenue mobilisation.`,
+        `Macroeconomic instability (inflation, FX shocks) erodes income gains.`,
+      ],
       sdgs: [1, 8, 9, 10, 17],
     },
   },
@@ -751,6 +763,18 @@ export const tocNodes = [
       label: `Low-Carbon & Climate-Resilient Economies`,
       description:
         `Economies transitioning to low-carbon pathways with enhanced climate resilience. Adoption of clean technologies, renewable energy, and resilient practices reduces emissions and vulnerability. Aligns with Switzerland's climate finance commitments under the Paris Agreement and the Federal Council's climate strategy.`,
+      evidence: [
+        { text: `Energy efficiency measures cut consumption and emissions, supporting climate goals.`, refs: [{ label: `IEA`, url: `https://www.iea.org/reports/net-zero-by-2050` }] },
+        { text: `Adoption of resilience practices improves adaptive capacity, supporting more resilient economic and social systems.`, refs: [{ label: `UNEP`, url: `https://www.unep.org/resources/adaptation-gap-report-2024` }] },
+      ],
+      assumptions: [
+        `Policy and regulatory frameworks support renewable energy and resilience investments.`,
+        `Infrastructure and skills exist to deploy and maintain new technologies.`,
+      ],
+      risks: [
+        `Transition risks lead to stranded assets or job losses without just-transition measures.`,
+        `Physical climate risks outpace adaptation investments.`,
+      ],
       sdgs: [7, 11, 12, 13, 15],
     },
   },
@@ -764,6 +788,18 @@ export const tocNodes = [
       label: `Reduced Social & Gender Inequalities`,
       description:
         `Inclusive and gender-smart finance improves access to essential services, smooths economic shocks, and reduces structural barriers facing women, youth, and low-income populations. Contributes to Switzerland's IC objective of reduced inequality and human development.`,
+      evidence: [
+        { text: `Broad access to finance, particularly for women, is associated with lower income inequality and narrower gender gaps.`, refs: [{ label: `World Bank`, url: `https://www.worldbank.org/en/publication/poverty-and-shared-prosperity-2018` }] },
+        { text: `Improved access to affordable goods and services reduces inequality and improves well-being.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/en/publications/how-s-life/volume-/issue-_9870c393-en.html` }, { label: `UNDP`, url: `https://hdr.undp.org/system/files/documents/global-report-document/hdr2023-24reporten.pdf` }] },
+      ],
+      assumptions: [
+        `Women and underserved groups can retain control over financial resources.`,
+        `Increased access leads to productive and welfare-enhancing use, not over-indebtedness.`,
+      ],
+      risks: [
+        `Inequality widens if productivity gains accrue disproportionately to capital owners.`,
+        `Social norms limit women's and other vulnerable groups' control over financial resources.`,
+      ],
       sdgs: [1, 3, 4, 5, 10],
     },
   },

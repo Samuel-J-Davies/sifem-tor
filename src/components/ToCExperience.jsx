@@ -232,7 +232,11 @@ function StageView({ pathway, index }) {
             ))}
           </div>
         </div>
-        {hasDetail && <div className="steps-list" style={{ marginTop: 26 }}><StepCard node={node} /></div>}
+        {hasDetail && (
+          <div className="impact-detail">
+            <DetailToggles data={d} />
+          </div>
+        )}
       </>
     )
   }
@@ -301,6 +305,23 @@ function StepCard({ node, cross, i = 0 }) {
   )
 }
 
+function EvidenceItem({ item }) {
+  if (typeof item === 'string') return item
+  const refs = item.refs || []
+  return (
+    <>
+      {item.text}
+      {refs.length > 0 && (
+        <span className="ev-refs"> (
+          {refs.map((r, j) => (
+            <span key={j}>{j > 0 && ', '}<a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a></span>
+          ))}
+          )</span>
+      )}
+    </>
+  )
+}
+
 function DetailToggles({ data, indicators }) {
   const [open, setOpen] = useState({})
   const sets = [
@@ -326,7 +347,7 @@ function DetailToggles({ data, indicators }) {
       {sets.map(([cls, label, items]) => (
         <div key={cls} className={`detail${open[cls] ? ' open' : ''}`}>
           <div className={`mini-h ${cls}`}>{label}</div>
-          <ul className={cls}>{items.map((x, k) => <li key={k}>{x}</li>)}</ul>
+          <ul className={cls}>{items.map((x, k) => <li key={k}>{cls === 'evidence' ? <EvidenceItem item={x} /> : x}</li>)}</ul>
         </div>
       ))}
     </>
