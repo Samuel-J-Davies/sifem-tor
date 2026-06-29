@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import {
   TrendingUp, Leaf, Users, Banknote, GraduationCap, Handshake,
-  ChevronRight, ChevronLeft, ArrowRight, ArrowDown, Layers, Trophy, RotateCcw,
+  ChevronRight, ChevronLeft, ArrowRight, Layers, Trophy, RotateCcw,
 } from 'lucide-react'
 import {
   LOGO, SDG, PATH, ORDER, STAGES, INPUT_CATEGORIES, SUMMARY, ECOSYSTEM,
@@ -51,13 +51,7 @@ function PathwaySelect({ onChoose }) {
     <div className="select">
       <div className="select-eyebrow">SIFEM Theory of Change</div>
       <h1>Choose a pathway to explore</h1>
-      <p className="lead">Walk through how SIFEM turns its inputs into real-world impact, one stage at a time.</p>
-      <div className="stage-hint">
-        <span className="pill">Inputs</span><span className="arr"><ChevronRight size={15} strokeWidth={2.4} /></span>
-        <span className="pill">Outputs</span><span className="arr"><ChevronRight size={15} strokeWidth={2.4} /></span>
-        <span className="pill">Outcomes</span><span className="arr"><ChevronRight size={15} strokeWidth={2.4} /></span>
-        <span className="pill">Impact</span>
-      </div>
+      <p className="lead">SIFEM&rsquo;s Theory of Change outlines how its investments and partnerships contribute to long-term development impact and support its strategic objectives and the SDGs, through three key pillars.</p>
       <div className="cards">
         {ORDER.map((k, i) => {
           const p = PATH[k]
@@ -197,7 +191,7 @@ function StageView({ pathway, index }) {
   const p = PATH[pathway]
   const Ic = ICONS[p.icon]
   const eyebrow = (
-    <div className="stage-eyebrow"><Ic size={15} strokeWidth={1.9} /> {st.eyebrow} <span className="count">&middot; Stage {index + 1} of 4</span></div>
+    <div className="stage-eyebrow"><Ic size={15} strokeWidth={1.9} /> {st.eyebrow}</div>
   )
 
   if (tier === 'input') {
@@ -234,7 +228,8 @@ function StageView({ pathway, index }) {
         </div>
         {hasDetail && (
           <div className="impact-detail">
-            <DetailToggles data={d} />
+            <StaticDetail data={d} />
+            <EvidenceLegend />
           </div>
         )}
       </>
@@ -254,6 +249,7 @@ function StageView({ pathway, index }) {
         {eco.node && <StepCard node={eco.node} cross i={list.length} />}
       </CardRow>
       <TransitionBlock pathway={pathway} index={index} />
+      <EvidenceLegend />
     </>
   )
 }
@@ -312,7 +308,7 @@ function EvidenceItem({ item }) {
     <>
       {item.text}
       {refs.length > 0 && (
-        <span className="ev-refs"> (
+        <span className={`ev-refs ev-${item.strength || 'strong'}`}> (
           {refs.map((r, j) => (
             <span key={j}>{j > 0 && ', '}<a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a></span>
           ))}
@@ -354,13 +350,38 @@ function DetailToggles({ data, indicators }) {
   )
 }
 
+function StaticDetail({ data }) {
+  const sets = [
+    ['evidence', 'Evidence', data.evidence],
+    ['assume', 'Assumptions', data.assumptions],
+    ['risk', 'Impact risks', data.risks],
+  ].filter(([, , items]) => items && items.length)
+  return (
+    <>
+      {sets.map(([cls, label, items]) => (
+        <div key={cls} className="detail open static">
+          <div className={`mini-h ${cls}`}>{label}</div>
+          <ul className={cls}>{items.map((x, k) => <li key={k}>{cls === 'evidence' ? <EvidenceItem item={x} /> : x}</li>)}</ul>
+        </div>
+      ))}
+    </>
+  )
+}
+
+function EvidenceLegend() {
+  return (
+    <p className="ev-legend">
+      Each source of evidence is classified into two categories. <span className="k-strong">Strong evidence</span>: widely accepted, supported by multiple rigorous studies, with results replicable across contexts. <span className="k-emerging">Emerging evidence</span>: empirical backing from a few studies and a limited set of case studies; indicative trends but limited generalisability.
+    </p>
+  )
+}
+
 function TransitionBlock({ pathway, index }) {
   if (index >= 3) return null
   const tx = TRANSITIONS[pathway][index]
   const nextStep = STAGES[index + 1].step.toLowerCase()
   return (
     <div className="transition">
-      <div className="ic"><ArrowDown size={17} strokeWidth={2.2} /></div>
       <div className="tx">{tx} <b>Next: {nextStep}.</b></div>
     </div>
   )
