@@ -28,23 +28,25 @@ const byId = id => tocNodes.find(n => n.id === id)
 
 // ── Pathways (the three strategic objectives) ────────────────────────────────
 export const PATH = {
-  economic: { name: `Economic Opportunities`, sub: `& Decent Jobs`,              icon: `TrendingUp`, accent: `#2f6ea5`, accentDark: `#245a86`, tint: `#eef4fb`, tintStrong: `#dde9f7`, ink: `#1f4a73` },
-  climate:  { name: `Climate Change`,          sub: `& Environmental Protection`, icon: `Leaf`,       accent: `#40926b`, accentDark: `#347a59`, tint: `#edf5f1`, tintStrong: `#d7ece1`, ink: `#1d4a36` },
-  social:   { name: `Social Responsibility`,   sub: ``,                           icon: `Users`,      accent: `#9c7f57`, accentDark: `#836a47`, tint: `#f5f2ec`, tintStrong: `#e9e1d3`, ink: `#5c4a2f` },
+  // Colours from SIFEM's brand tokens (sifem.ch) and the pillar colours of the
+  // Theory of Change figure in the Business Report: blue, green, stone.
+  economic: { name: `Economic Opportunities`, sub: `and Decent Jobs`,              accent: `#2B5175`, rule: `#3E6C98`, accentDark: `#203C56`, tint: `#EDF3F9`, tintStrong: `#C3D9EF`, ink: `#203C56` },
+  climate:  { name: `Climate Change`,          sub: `and Environmental Protection`, accent: `#2F6D4D`, rule: `#429268`, accentDark: `#22543A`, tint: `#EEF6F1`, tintStrong: `#CDE9DB`, ink: `#183C29` },
+  social:   { name: `Social Responsibility`,   sub: ``,                             accent: `#635C54`, rule: `#999087`, accentDark: `#47413B`, tint: `#F3F1EF`, tintStrong: `#E3DED7`, ink: `#47413B` },
 }
 export const ORDER = [`economic`, `climate`, `social`]
 
 export const STAGES = [
-  { key: `input`,   step: `Inputs`,   eyebrow: `Inputs & Activities`, title: `Where the pathway begins` },
-  { key: `output`,  step: `Outputs`,  eyebrow: `Outputs`,             title: `What SIFEM's support produces` },
-  { key: `outcome`, step: `Outcomes`, eyebrow: `Outcomes`,            title: `The changes that follow` },
-  { key: `impact`,  step: `Impact`,   eyebrow: `Impact`,              title: `The lasting impact` },
+  { key: `input`,   step: `Inputs`,   eyebrow: `Activities and inputs`, title: `What SIFEM brings to each investment` },
+  { key: `output`,  step: `Outputs`,  eyebrow: `Outputs`,               title: `What SIFEM's support produces` },
+  { key: `outcome`, step: `Outcomes`, eyebrow: `Outcomes`,              title: `The changes that follow` },
+  { key: `impact`,  step: `Impact`,   eyebrow: `Impact`,                title: `The long-term impact` },
 ]
 
 export const INPUT_CATEGORIES = [
-  { key: `financial`,    title: `Financial Instruments`,                icon: `Banknote`,       summary: `Provision of long-term capital and mobilisation of private capital.`, nodes: pick(`input`, `financial`) },
-  { key: `nonfinancial`, title: `Expertise, Governance & ESG Support`,  icon: `GraduationCap`,  summary: `Active governance, knowledge transfer and capacity building.`,         nodes: pick(`input`, `nonfinancial`) },
-  { key: `partnership`,  title: `Partnerships & Cooperation`,           icon: `Handshake`,      summary: `Collaboration with peer DFIs, private investors and industry networks.`, nodes: pick(`input`, `partnership`) },
+  { key: `financial`,    title: `Financial instruments`,                summary: `Provision of long-term capital and mobilisation of private capital.`, nodes: pick(`input`, `financial`) },
+  { key: `nonfinancial`, title: `Expertise, governance and ESG support`, summary: `Active governance, knowledge transfer and capacity building.`,         nodes: pick(`input`, `nonfinancial`) },
+  { key: `partnership`,  title: `Partnerships and cooperation`,         summary: `Collaboration with peer DFIs, private investors and industry networks.`, nodes: pick(`input`, `partnership`) },
 ]
 
 export const SUMMARY = {
