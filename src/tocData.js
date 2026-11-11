@@ -253,7 +253,6 @@ export const tocNodes = [
         `Investee companies implementing improved labour practices and management systems, through stronger worker protection mechanisms, employee benefits, and responsive grievance management systems.`,
       evidence: [
         { text: `Non-discrimination and fair-wage policies improve performance.`, refs: [{ label: `IFC`, url: `https://www.ifc.org/content/dam/ifc/doc/2023/inclusive-employment-advancing-economic-opportunities-at-bop.pdf` }], strength: `strong` },
-        { text: `Formalisation increases fiscal contribution: formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%.`, refs: [{ label: `ADB`, url: `https://www.adb.org/sites/default/files/publication/575101/adr-vol37no1-6-formalization-sme-tax-payments.pdf` }], strength: `emerging` },
       ],
       assumptions: [
         `Labour and management standards are effectively implemented by investees.`,
@@ -262,7 +261,6 @@ export const tocNodes = [
       risks: [
         `Labour-standard enforcement weak; poor working conditions persist.`,
         `Formalisation adds cost burden, reducing enterprise competitiveness.`,
-        `Safeguard failures or unintended exclusion (e.g., vulnerable groups left behind).`,
       ],
       sdgs: [8],
     },
@@ -306,16 +304,13 @@ export const tocNodes = [
       description:
         `Fund managers and financial institutions integrate climate risk assessment into investment processes.`,
       evidence: [
-        { text: `Energy efficiency delivers near-term emissions and resilience gains: efficiency improvements reduce energy intensity and curb energy bills and import dependence.`, refs: [{ label: `IEA`, url: `https://iea.blob.core.windows.net/assets/dfd9134f-12eb-4045-9789-9d6ab8d9fbf4/EnergyEfficiency2023.pdf` }], strength: `strong` },
-        { text: `Financial services support climate resilience: credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks.`, refs: [{ label: `CGAP`, url: `https://documents1.worldbank.org/curated/en/099063025030518549/pdf/P178839-089a523b-d465-4d29-a5e8-d161cca40e39.pdf` }], strength: `emerging` },
+        { text: `Annual clean-energy investment in EMDEs must more than triple from USD 770 billion to USD 2.8 trillion by the early 2030s.`, refs: [{ label: `IEA`, url: `https://www.iea.org/news/iea-ifc-joint-report-calls-for-ramping-up-clean-energy-investments-in-emerging-and-developing-economies` }], strength: `strong` },
       ],
       assumptions: [
         `Fund managers and FIs have capacity to implement climate-risk tools and taxonomy and report transparently.`,
-        `Local frameworks keep new clean energy services affordable while maintaining provider viability.`,
       ],
       risks: [
-        `Technology and O&M gaps reduce performance of RE/EE assets; supply-chain issues stall deployment.`,
-        `Weak climate-risk integration at FIs despite TA investment.`,
+        `Mistargeted "green" products lead to low uptake or greenwashing; weak climate-risk integration at FIs.`,
       ],
       sdgs: [13],
     },
@@ -335,8 +330,7 @@ export const tocNodes = [
         { text: `Low-carbon investments create new business opportunities and diversify the economy.`, refs: [{ label: `World Bank`, url: `https://documents1.worldbank.org/curated/en/426851614809793867/pdf/Unlocking-Private-Sector-Investment-for-Low-Carbon-Transition-in-South-Africa-Assessing-Investment-Climate-for-Climate-Investments.pdf` }, { label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/investing-in-climate-for-growth-and-development_9ce9b093/16b7cbc7-en.pdf` }], strength: `emerging` },
       ],
       assumptions: [
-        `Regulatory environment supports private infrastructure development.`,
-        `Long-term offtake agreements or revenue models are in place.`,
+        `Local businesses and workers can supply, install, operate, and maintain required inputs for climate-aligned projects.`,
         `Investments are planned with community consultation and worker protections.`,
       ],
       risks: [
@@ -387,7 +381,6 @@ export const tocNodes = [
         `Financial institutions launch gender-smart and inclusive financial products for micro and small businesses and households.`,
       evidence: [
         { text: `Well-designed women-focused products perform better, with lower default rates and stronger repayment, and women-led MSME outreach rises sharply where banks adopt tailored strategies.`, refs: [{ label: `IFC`, url: `https://www.ifc.org/content/dam/ifc/doc/2024/banking-on-women-who-trade-across-borders.pdf` }, { label: `We-Fi`, url: `https://we-fi.org/evidence-paper/` }], strength: `emerging` },
-        { text: `Gender equality accelerates macroeconomic growth: reducing gender inequality raises annual GDP per-capita growth.`, refs: [{ label: `Hakura et al.`, url: `https://www.imf.org/external/pubs/ft/wp/2016/wp16111.pdf` }], strength: `strong` },
       ],
       assumptions: [
         `Intermediaries can segment clients, manage credit and conduct risk, and track inclusion outcomes.`,
@@ -395,7 +388,7 @@ export const tocNodes = [
       ],
       risks: [
         `Weak monitoring of "gender-smart" labels reduces credibility and impact.`,
-        `Macroeconomic or climate shocks reduce repayment capacity and negatively affect inclusion gains.`,
+        `Mistargeted or poorly designed products lead to over-indebtedness or low take-up among women and vulnerable clients.`,
       ],
       sdgs: [5, 8, 10],
     },
@@ -416,7 +409,7 @@ export const tocNodes = [
       ],
       risks: [
         `Persistent structural barriers (collateral, mobility, social norms) limit effective reach.`,
-        `Weak reporting on gender criteria reduces accountability.`,
+        `Weak monitoring of "gender-smart" labels reduces credibility and impact.`,
       ],
       sdgs: [5, 10],
     },
@@ -436,7 +429,6 @@ export const tocNodes = [
       description:
         `Fund manager and FI governance strengthened through technical assistance and the adoption of stronger ESG and impact management systems, governance structures, and reporting practices. This cross-cutting output underpins all thematic pathways by raising the baseline quality of investment management and social and environmental performance.`,
       evidence: [
-        { text: `Local fund-manager capabilities are associated with deeper domestic capital markets and greater SME financing volume.`, refs: [] },
         { text: `Harmonised IMM practices improve transparency and comparability across investments, reducing information asymmetry and supporting investor confidence.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2021/12/towards-harmonised-management-and-measurement-of-impact_46e2f586/6c9891e9-en.pdf` }], strength: `emerging` },
       ],
       assumptions: [
@@ -444,9 +436,9 @@ export const tocNodes = [
         `Policy environment supports fund formation, capital mobility, and financial sector development.`,
       ],
       risks: [
-        `ESG seen as compliance burden rather than value driver -- limited behavioural change.`,
         `Brain drain or turnover in fund manager teams reduces institutional gains.`,
         `Weak regulatory environment for private funds limits long-term effectiveness.`,
+        `TA not tailored to actual capacity constraints → limited uptake.`,
       ],
       sdgs: [17],
     },
@@ -465,6 +457,7 @@ export const tocNodes = [
       evidence: [
         { text: `Anchor investments by DFIs materially improve fund viability, support first closes and catalyse private capital.`, refs: [{ label: `IFC / DFI Blended Finance WG`, url: `https://www.ifc.org/content/dam/ifc/doc/mgrt/2023-03-dfi-bcf-joint-report.pdf` }], strength: `emerging` },
         { text: `Demonstration effects from early-stage DFI commitments reduce risk perception and attract private LPs.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2018/01/making-blended-finance-work-for-the-sustainable-development-goals_g1g88c68/9789264288768-en.pdf` }, { label: `World Bank`, url: `https://documents1.worldbank.org/curated/en/099921401092428546/pdf/SECBOS188761f900d1a394150090aacfd53.pdf` }], strength: `emerging` },
+        { text: `DFI support enables intermediaries to use their own capital to attract additional local commercial finance, an emerging concept called 'secondary mobilisation'.`, refs: [{ label: `GSG Impact`, url: `https://www.gsgimpact.org/resources/gsg-impact-publications-reports/a-new-lens-on-sme-mobilisation-how-to-maximise-private-capital-flows-to-smes/` }], strength: `emerging` },
       ],
       assumptions: [
         `Private investors respond to signalling effects from SIFEM and other DFIs.`,
@@ -494,10 +487,10 @@ export const tocNodes = [
       evidence: [
         { text: `SMEs provide roughly two-thirds of formal employment in developing countries and up to 80% in low-income economies.`, refs: [{ label: `ILO`, url: `https://www.ilo.org/sites/default/files/wcmsp5/groups/public/%40ed_emp/%40emp_ent/%40ifp_seed/documents/publication/wcms_216909.pdf` }], strength: `strong` },
         { text: `Finance drives SME growth: access to new credit increases MSME profits and enables formalisation and job creation.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/653831510568517947/pdf/121264-WP-PUBLIC-MSMEReportFINAL.pdf` }, { label: `Ziegler et al.`, url: `https://www.jbs.cam.ac.uk/wp-content/uploads/2022/12/2022-ccaf-asean-access-to-digital-finance-study.pdf` }], strength: `strong` },
+        { text: `Quality jobs enhance household income stability, resilience, inclusion and productivity, and are a driver of development.`, refs: [{ label: `World Bank`, url: `https://openknowledge.worldbank.org/entities/publication/c7bc435a-d635-5136-aacf-7cf0f5f3c6cf` }], strength: `strong` },
       ],
       assumptions: [
         `Market demand supports enterprise growth and job creation.`,
-        `Jobs created are formal, stable, and offer fair wages relative to local standards.`,
       ],
       risks: [
         `Job creation skewed toward informal or low-quality work.`,
@@ -522,7 +515,7 @@ export const tocNodes = [
       ],
       risks: [
         `Labour-standard enforcement weak; poor conditions persist despite policies.`,
-        `Formalisation pressure adds cost burden, reducing enterprise competitiveness.`,
+        `Inequality widens if productivity gains accrue disproportionately to capital owners.`,
       ],
       sdgs: [8],
     },
@@ -540,14 +533,16 @@ export const tocNodes = [
       evidence: [
         { text: `Formalisation increases fiscal contribution: formal firms are 20% more likely to pay taxes and raise tax amounts by up to 93%.`, refs: [{ label: `ADB`, url: `https://www.adb.org/sites/default/files/publication/575101/adr-vol37no1-6-formalization-sme-tax-payments.pdf` }], strength: `emerging` },
         { text: `Finance drives SME growth: credit enables formalisation and innovation.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/653831510568517947/pdf/121264-WP-PUBLIC-MSMEReportFINAL.pdf` }], strength: `strong` },
+        { text: `More inclusive income growth, where gains are broadly shared, is linked with stronger, more sustainable economic performance.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/en/publications/in-it-together-why-less-inequality-benefits-all_9789264235120-en.html` }], strength: `strong` },
       ],
       assumptions: [
-        `SMEs use financing productively to expand and innovate.`,
+        `Growth benefits are broad-based, not captured by a narrow segment of firms or regions.`,
         `Benefits of formalisation outweigh compliance costs.`,
       ],
       risks: [
         `Formalisation adds cost burden, reducing competitiveness.`,
         `Weak demand or business failure limits enterprise growth.`,
+        `Macroeconomic instability (inflation, FX shocks) erodes income gains.`,
       ],
       sdgs: [8, 9],
     },
@@ -562,13 +557,16 @@ export const tocNodes = [
       label: `Local Value Creation Increases`,
       description:
         `Greater local value creation through SME expansion and linkages with local suppliers, generating increased tax contributions.`,
+      evidence: [
+        { text: `More inclusive income growth, where gains are broadly shared, is linked with stronger, more sustainable economic performance.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/en/publications/in-it-together-why-less-inequality-benefits-all_9789264235120-en.html` }], strength: `strong` },
+      ],
       assumptions: [
-        `Local supply chains have capacity to respond to increased enterprise demand.`,
+        `Governments can capture tax revenues through effective administration.`,
         `Macro conditions support sustained enterprise investment.`,
       ],
       risks: [
-        `Import substitution may be limited; local supply chains may be underdeveloped.`,
-        `Tax payments limited by incentive regimes or transfer pricing.`,
+        `Weak tax systems prevent revenue mobilisation.`,
+        `Weak governance limits development spillovers.`,
       ],
       sdgs: [8, 9, 10],
     },
@@ -589,9 +587,10 @@ export const tocNodes = [
       evidence: [
         { text: `Energy efficiency delivers near-term emissions and resilience gains.`, refs: [{ label: `IEA`, url: `https://iea.blob.core.windows.net/assets/dfd9134f-12eb-4045-9789-9d6ab8d9fbf4/EnergyEfficiency2023.pdf` }], strength: `strong` },
         { text: `Green finance channels capital to low-carbon, circular and resource-efficient projects.`, refs: [{ label: `IFC`, url: `https://documents1.worldbank.org/curated/en/788041573021878350/pdf/Full-Report.pdf` }], strength: `strong` },
+        { text: `Energy efficiency measures cut consumption and emissions, supporting climate goals.`, refs: [{ label: `IEA`, url: `https://www.iea.org/reports/net-zero-by-2050` }], strength: `strong` },
       ],
       assumptions: [
-        `Fund managers and FIs have capacity to implement climate-risk tools and taxonomy.`,
+        `Infrastructure and skills exist to deploy and maintain new technologies.`,
         `Local frameworks keep clean energy services affordable.`,
       ],
       risks: [
@@ -618,10 +617,12 @@ export const tocNodes = [
       assumptions: [
         `Policy and regulation enable pipeline; RE/EE targets are in place.`,
         `Investments are planned with community consultation and worker protections.`,
+        `Policy and regulatory frameworks support renewable energy and resilience investment.`,
       ],
       risks: [
         `Grid constraints curtail RE output, weakening outcome signals.`,
         `High cost of capital limits affordability for end users.`,
+        `Physical climate risks outpace adaptation investments.`,
       ],
       sdgs: [7, 11],
     },
@@ -637,16 +638,16 @@ export const tocNodes = [
       description:
         `Investments support a just transition to low-carbon and climate-resilient economies, balancing decarbonisation with social equity.`,
       evidence: [
-        { text: `Financial services support climate resilience: credit, savings and insurance products help households and MSMEs absorb and adapt to climate shocks.`, refs: [{ label: `CGAP`, url: `https://documents1.worldbank.org/curated/en/099063025030518549/pdf/P178839-089a523b-d465-4d29-a5e8-d161cca40e39.pdf` }], strength: `emerging` },
+        { text: `Clean energy and resilience measures are central to shifting economies toward low-carbon, resilient pathways while supporting sustainable growth.`, refs: [{ label: `IPCC`, url: `https://report.ipcc.ch/` }], strength: `strong` },
         { text: `Low-carbon investments create new business opportunities and diversify the economy.`, refs: [{ label: `World Bank`, url: `https://documents1.worldbank.org/curated/en/426851614809793867/pdf/Unlocking-Private-Sector-Investment-for-Low-Carbon-Transition-in-South-Africa-Assessing-Investment-Climate-for-Climate-Investments.pdf` }, { label: `OECD`, url: `https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/06/investing-in-climate-for-growth-and-development_9ce9b093/16b7cbc7-en.pdf` }], strength: `emerging` },
+        { text: `Adoption of resilience practices improves adaptive capacity, supporting more resilient economic and social systems.`, refs: [{ label: `UNEP`, url: `https://www.unep.org/en/publications/report/adaptation-gap-report-2024` }], strength: `emerging` },
       ],
       assumptions: [
         `Investments are planned with community consultation and worker protections to realise just-transition benefits.`,
-        `Policy environment supports a managed transition without stranded assets.`,
       ],
       risks: [
         `Environmental damage or social harm if projects lack robust E&S due diligence.`,
-        `Transition pace too fast or too slow for affected communities.`,
+        `Transition risks lead to stranded assets or job losses without just-transition measures.`,
       ],
       sdgs: [7, 13, 11],
     },
@@ -667,14 +668,15 @@ export const tocNodes = [
       evidence: [
         { text: `Financial inclusion reduces inequality and boosts growth.`, refs: [{ label: `Cihak & Sahay`, url: `https://www.imf.org/-/media/Files/Publications/SDN/2020/English/SDNEA2020001.ashx` }], strength: `strong` },
         { text: `Finance supports resilience and essential services: credit, savings and insurance allow households to absorb shocks and invest in health, education and assets.`, refs: [{ label: `CGAP`, url: `https://www.cgap.org/sites/default/files/publications/FocusNote_ClimateSynthesis_Final.pdf` }], strength: `emerging` },
+        { text: `Broad access to finance, particularly for women, is associated with lower income inequality and narrower gender gaps.`, refs: [{ label: `World Bank`, url: `https://www.worldbank.org/en/publication/poverty-and-shared-prosperity-2018` }], strength: `emerging` },
       ],
       assumptions: [
-        `Wage and income gains are sustained over time and not offset by cost-of-living increases.`,
-        `Financial products enable savings and investment, not just consumption.`,
+        `Increased access leads to productive and welfare-enhancing use, not over-indebtedness.`,
+        `Women and underserved groups can retain control over financial resources.`,
       ],
       risks: [
         `Macroeconomic or climate shocks reduce household incomes and negate gains.`,
-        `Gains concentrated among already-included households; extreme poverty not reached.`,
+        `Social norms limit women's and other vulnerable groups' control over financial resources.`,
       ],
       sdgs: [1, 8, 10],
     },
@@ -692,14 +694,16 @@ export const tocNodes = [
       evidence: [
         { text: `Gender equality accelerates macroeconomic growth: reducing gender inequality raises annual GDP per-capita growth.`, refs: [{ label: `Hakura et al.`, url: `https://www.imf.org/external/pubs/ft/wp/2016/wp16111.pdf` }], strength: `strong` },
         { text: `Well-designed women-focused products perform better, with lower default rates and stronger repayment.`, refs: [{ label: `IFC`, url: `https://www.ifc.org/content/dam/ifc/doc/2024/banking-on-women-who-trade-across-borders.pdf` }, { label: `We-Fi`, url: `https://we-fi.org/evidence-paper/` }], strength: `emerging` },
+        { text: `Broad access to finance, particularly for women, is associated with lower income inequality and narrower gender gaps.`, refs: [{ label: `World Bank`, url: `https://www.worldbank.org/en/publication/poverty-and-shared-prosperity-2018` }], strength: `emerging` },
       ],
       assumptions: [
-        `Social and legal norms allow women to access employment and financial services.`,
+        `Women and underserved groups can retain control over financial resources.`,
         `Complementary training and non-financial services enhance women's capacity and confidence.`,
       ],
       risks: [
         `Persistent structural barriers (collateral, mobility, social norms) limit effective reach.`,
         `Macroeconomic shocks disproportionately affect women workers and entrepreneurs.`,
+        `Social norms limit women's and other vulnerable groups' control over financial resources.`,
       ],
       sdgs: [5, 8, 10],
     },
@@ -714,13 +718,14 @@ export const tocNodes = [
       label: `Access to Essential Goods & Services Improved`,
       description:
         `Improved access to affordable goods and services (e.g. health, education) for underserved populations.`,
+      evidence: [
+        { text: `Improved access to affordable goods and services reduces inequality and improves well-being.`, refs: [{ label: `OECD`, url: `https://www.oecd.org/en/publications/how-s-life/volume-/issue-_9870c393-en.html` }, { label: `UNDP`, url: `https://hdr.undp.org/system/files/documents/global-report-document/hdr2023-24reporten.pdf` }], strength: `strong` },
+      ],
       assumptions: [
-        `Enterprise growth generates spillover effects on local service availability.`,
-        `Financial inclusion enables households to invest in health and education.`,
+        `Increased access leads to productive and welfare-enhancing use, not over-indebtedness.`,
       ],
       risks: [
-        `Income gains may not translate into improved service access if supply constraints persist.`,
-        `Governance failures or corruption undermine service quality.`,
+        `Persistent structural barriers (collateral, mobility, social norms) limit effective access and use.`,
       ],
       sdgs: [1, 3, 4, 10],
     },
