@@ -2,8 +2,9 @@
    SIFEM Impact / Business Report layouts (Helvetica Neue, stone and paper
    panels, hairline joints, pillar colours blue / green / stone). */
 
-@font-face{font-family:"Heros";src:url("./assets/fonts/heros-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Heros";src:url("./assets/fonts/heros-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+/* SIFEM's licensed Helvetica Neue web fonts (same files as sifem.ch) */
+@font-face{font-family:"SIFEM Helvetica Neue";src:url("./assets/fonts/helveticaneue-regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"SIFEM Helvetica Neue";src:url("./assets/fonts/helveticaneue-bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -13,7 +14,7 @@
   --hair:#D5DBE1; --hair-strong:#B9C3CD;
   --green:#2F6D4D; --green-2:#429268; --blue:#2B5175; --blue-2:#3E6C98;
   --ochre:#B89B2E;
-  --font:"Helvetica Neue","HelveticaNeue","Heros",Arial,sans-serif;
+  --font:"SIFEM Helvetica Neue","Helvetica Neue",Helvetica,Arial,sans-serif;
   --wrap:1180px; --gut:40px;
   --accent:var(--ink); --rule:var(--slate); --accent-dark:var(--ink); --tint:var(--paper); --tint-strong:var(--stone); --accent-ink:var(--ink);
 }
