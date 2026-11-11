@@ -37,7 +37,7 @@ export const tocNodes = [
     data: {
       tier: `input`,
       theme: `financial`,
-      label: `Long-term Capital Provision`,
+      label: `Long-term capital provision`,
       description:
         `Provision of long-term, additional capital (equity, debt, mezzanine) to funds and financial institutions with limited commercial financing, structured to be market-building in developing markets. Capital is provided through fund managers to expand investment capacity and strengthen the local private-asset management ecosystem, and directly to financial institutions to increase liquidity for micro and small businesses, households and priority sectors.`,
       assumptions: [
@@ -61,7 +61,7 @@ export const tocNodes = [
     data: {
       tier: `input`,
       theme: `financial`,
-      label: `Private Capital Mobilisation`,
+      label: `Private capital mobilisation`,
       description:
         `Mobilisation of private capital through co-investment and risk-sharing structures, to generate a multiplier effect consistent with Switzerland's IC mandate to leverage public capital.`,
       assumptions: [
@@ -85,7 +85,7 @@ export const tocNodes = [
     data: {
       tier: `input`,
       theme: `nonfinancial`,
-      label: `Technical Assistance & Capacity Building`,
+      label: `Technical assistance and capacity building`,
       description:
         `Technical assistance and capacity building for fund managers and financial institutions to enhance governance, operational performance, gender and climate integration, and risk management.`,
       assumptions: [
@@ -107,7 +107,7 @@ export const tocNodes = [
     data: {
       tier: `input`,
       theme: `nonfinancial`,
-      label: `ESG & Impact Standards Promotion`,
+      label: `ESG and impact standards promotion`,
       description:
         `Promotion of ESG and impact management standards, aligned with EDFI-harmonised criteria and IFC Performance Standards, with active governance and engagement through fund advisory committees, including E&S committees, and structured monitoring of ESG and impact performance.`,
       assumptions: [
@@ -128,7 +128,7 @@ export const tocNodes = [
     data: {
       tier: `input`,
       theme: `nonfinancial`,
-      label: `Knowledge Transfer & Data Sharing`,
+      label: `Knowledge transfer and data sharing`,
       description:
         `Knowledge transfer and data sharing, including annual standardised impact reporting.`,
       assumptions: [
@@ -152,7 +152,7 @@ export const tocNodes = [
     data: {
       tier: `input`,
       theme: `partnership`,
-      label: `DFI & Impact Investor Collaboration`,
+      label: `DFI and impact investor collaboration`,
       description:
         `Collaboration with peer DFIs and impact investors using shared standards and joint approaches that align incentives and reduce perceived risks for private investors.`,
       assumptions: [
@@ -173,7 +173,7 @@ export const tocNodes = [
     data: {
       tier: `input`,
       theme: `partnership`,
-      label: `Industry & Policy Network Engagement`,
+      label: `Industry and policy network engagement`,
       description:
         `Engagement in industry and policy networks to advance responsible investment norms, promote an enabling investment environment and support Switzerland's contribution to international development finance.`,
       assumptions: [
@@ -197,7 +197,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `economic`,
-      label: `Capital Deployed to SMEs & Enterprises`,
+      label: `Capital deployed to SMEs and enterprises`,
       description:
         `Capital deployed through fund managers and financial intermediaries to SMEs and growth-oriented enterprises in developing countries. This includes equity, debt, and mezzanine instruments channelled through the portfolio to high-impact sectors.`,
       evidence: [
@@ -223,7 +223,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `economic`,
-      label: `Workers & Entrepreneurs Trained`,
+      label: `Workers and entrepreneurs trained`,
       description:
         `Workers and entrepreneurs trained or upskilled, strengthening skills, employability, and business capabilities, including for women.`,
       evidence: [
@@ -248,7 +248,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `economic`,
-      label: `Labour & Management Standards Improved`,
+      label: `Labour and management standards improved`,
       description:
         `Investee companies implementing improved labour practices and management systems, through stronger worker protection mechanisms, employee benefits, and responsive grievance management systems.`,
       evidence: [
@@ -274,7 +274,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `climate`,
-      label: `Capital Channelled to Climate-Aligned Projects`,
+      label: `Capital channelled to climate-aligned projects`,
       description:
         `Capital channelled to climate-aligned projects, green infrastructure, renewable energy, and green finance products. This includes climate-smart agriculture, energy efficiency, circular economy solutions, and other climate-related investments.`,
       evidence: [
@@ -300,7 +300,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `climate`,
-      label: `Climate Risk Assessment Integrated`,
+      label: `Climate risk assessment integrated`,
       description:
         `Fund managers and financial institutions integrate climate risk assessment into investment processes.`,
       evidence: [
@@ -322,7 +322,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `climate`,
-      label: `Renewable Energy Capacity Installed`,
+      label: `Renewable energy capacity installed`,
       description:
         `Renewable energy plants and clean infrastructure funded through SIFEM-backed financial intermediaries, generating clean energy and displacing fossil fuels.`,
       evidence: [
@@ -350,7 +350,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `social`,
-      label: `Access to Finance Expanded for Underserved Groups`,
+      label: `Access to finance expanded for underserved groups`,
       description:
         `Expanding access to finance for underserved groups, including women, youth, rural populations, and low-income clients.`,
       evidence: [
@@ -376,7 +376,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `social`,
-      label: `Gender-Smart & Inclusive Financial Products`,
+      label: `Gender-smart and inclusive financial products`,
       description:
         `Financial institutions launch gender-smart and inclusive financial products for micro and small businesses and households.`,
       evidence: [
@@ -400,7 +400,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `social`,
-      label: `Gender & Inclusion Criteria Applied`,
+      label: `Gender and inclusion criteria applied`,
       description:
         `Fund managers and financial institutions apply gender and other inclusion criteria in their investment processes and portfolio monitoring. Includes 2X Challenge criteria and gender-disaggregated reporting.`,
       assumptions: [
@@ -424,7 +424,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `ecosystem`,
-      label: `Fund Manager & FI Governance Strengthened`,
+      label: `Fund manager and FI governance strengthened`,
       metric: `Cross-cutting across all themes`,
       description:
         `Fund manager and FI governance strengthened through technical assistance and the adoption of stronger ESG and impact management systems, governance structures, and reporting practices. This cross-cutting output underpins all thematic pathways by raising the baseline quality of investment management and social and environmental performance.`,
@@ -450,7 +450,7 @@ export const tocNodes = [
     data: {
       tier: `output`,
       theme: `ecosystem`,
-      label: `Local Investment Ecosystems Strengthened`,
+      label: `Local investment ecosystems strengthened`,
       metric: `Cross-cutting across all themes`,
       description:
         `Local private fund manager and FI ecosystems strengthened, with more diversified and sustained capital flows to high-impact sectors. Demonstration effects and co-investment signals from SIFEM and peer DFIs reduce perceived risks and support first closes and fundraising by local managers.`,
@@ -481,7 +481,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `economic`,
-      label: `More and Better Jobs Created and Sustained`,
+      label: `More and better jobs created and sustained`,
       description:
         `More and better jobs created and sustained across investee companies. Quality employment increases income opportunities and strengthens job security, including for women and young people.`,
       evidence: [
@@ -506,7 +506,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `economic`,
-      label: `Working Conditions Improved`,
+      label: `Working conditions improved`,
       description:
         `Working conditions improved across investee portfolio companies through implementation of labour standards, fair wages, inclusive workplaces, and career advancement opportunities, including for women.`,
       assumptions: [
@@ -527,7 +527,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `economic`,
-      label: `Enterprises Grow and Formalise`,
+      label: `Enterprises grow and formalise`,
       description:
         `Enterprises grow and formalise, increasing productivity, turnover, and taxes paid.`,
       evidence: [
@@ -554,7 +554,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `economic`,
-      label: `Local Value Creation Increases`,
+      label: `Local value creation increases`,
       description:
         `Greater local value creation through SME expansion and linkages with local suppliers, generating increased tax contributions.`,
       evidence: [
@@ -581,7 +581,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `climate`,
-      label: `Cleaner Technologies Adopted`,
+      label: `Cleaner technologies adopted`,
       description:
         `More businesses and consumers adopt cleaner and resource-efficient technologies.`,
       evidence: [
@@ -607,7 +607,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `climate`,
-      label: `Expanded Access to Renewable Energy`,
+      label: `Expanded access to renewable energy`,
       description:
         `Expanded access to affordable, reliable, and renewable energy services for SMEs and households in underserved markets.`,
       evidence: [
@@ -634,7 +634,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `climate`,
-      label: `Just Transition to Low-Carbon Economies Supported`,
+      label: `Just transition to low-carbon economies supported`,
       description:
         `Investments support a just transition to low-carbon and climate-resilient economies, balancing decarbonisation with social equity.`,
       evidence: [
@@ -662,7 +662,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `social`,
-      label: `Household Incomes Improve`,
+      label: `Household incomes improve`,
       description:
         `Household incomes improve through inclusive and sustainable enterprise growth, increasing income opportunities, strengthening livelihoods, and enhancing household resilience through better employment and productive activities.`,
       evidence: [
@@ -688,7 +688,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `social`,
-      label: `Women's Economic Participation Strengthened`,
+      label: `Women's economic participation strengthened`,
       description:
         `Women's entrepreneurship and participation in the formal economy strengthened. More women access senior positions and build financial assets.`,
       evidence: [
@@ -715,7 +715,7 @@ export const tocNodes = [
     data: {
       tier: `outcome`,
       theme: `social`,
-      label: `Access to Essential Goods & Services Improved`,
+      label: `Access to essential goods and services improved`,
       description:
         `Improved access to affordable goods and services (e.g. health, education) for underserved populations.`,
       evidence: [
@@ -740,7 +740,7 @@ export const tocNodes = [
     data: {
       tier: `impact`,
       theme: `economic`,
-      label: `Sustainable & Inclusive Economic Growth and Decent Work`,
+      label: `Sustainable and inclusive economic growth and decent work`,
       description:
         `Long-term, sustainable, and inclusive economic growth accompanied by decent work -- SIFEM's primary development objective. Increased enterprise productivity, formalisation, and job quality expand household incomes and local tax bases. Contributes directly to Switzerland's IC Strategy pillar on sustainable economic development and SDG 8.`,
       evidence: [
@@ -765,7 +765,7 @@ export const tocNodes = [
     data: {
       tier: `impact`,
       theme: `climate`,
-      label: `Low-Carbon & Climate-Resilient Economies`,
+      label: `Low-carbon and climate-resilient economies`,
       description:
         `Economies transitioning to low-carbon pathways with enhanced climate resilience. Adoption of clean technologies, renewable energy, and resilient practices reduces emissions and vulnerability. Aligns with Switzerland's climate finance commitments under the Paris Agreement and the Federal Council's climate strategy.`,
       evidence: [
@@ -790,7 +790,7 @@ export const tocNodes = [
     data: {
       tier: `impact`,
       theme: `social`,
-      label: `Reduced Social & Gender Inequalities`,
+      label: `Reduced social and gender inequalities`,
       description:
         `Inclusive and gender-smart finance improves access to essential services, smooths economic shocks, and reduces structural barriers facing women, youth, and low-income populations. Contributes to Switzerland's IC objective of reduced inequality and human development.`,
       evidence: [

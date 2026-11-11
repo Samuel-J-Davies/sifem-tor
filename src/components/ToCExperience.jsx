@@ -10,7 +10,7 @@ const themeVars = (p) => ({
   '--tint': p.tint, '--tint-strong': p.tintStrong, '--accent-ink': p.ink,
 })
 
-function TopBar({ onHome }) {
+function TopBar({ onHome, showTitle }) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
@@ -18,7 +18,7 @@ function TopBar({ onHome }) {
           <img className="brand-logo" src={LOGO} alt="SIFEM" />
           <span className="brand-desc">Swiss Investment Fund<br />for Emerging Markets</span>
         </button>
-        <div className="topbar-title">Theory of Change 2025&ndash;28</div>
+        {showTitle && <div className="topbar-title">Theory of Change 2025&ndash;28</div>}
       </div>
     </header>
   )
@@ -28,7 +28,7 @@ export default function ToCExperience() {
   const [pathway, setPathway] = useState(null)
   const [stage, setStage] = useState(0)
 
-  const choose = (k) => { setPathway(k); setStage(0) }
+  const open = (k, s = 0) => { setPathway(k); setStage(s) }
   const home = () => setPathway(null)
   const goStage = (i) => { if (i !== stage) setStage(i) }
   const next = () => { if (stage < 3) setStage(stage + 1); else setPathway(null) }
@@ -38,45 +38,84 @@ export default function ToCExperience() {
 
   return (
     <div className="app">
-      <TopBar onHome={home} />
+      <TopBar onHome={home} showTitle={!!pathway} />
       {pathway
-        ? <Journey pathway={pathway} stage={stage} onGo={goStage} onNext={next} onPrev={prev} onBack={home} />
-        : <PathwaySelect onChoose={choose} />}
+        ? <Journey pathway={pathway} stage={stage} onGo={goStage} onNext={next} onPrev={prev} onBack={home} onSwitch={(k) => open(k, stage)} />
+        : <Overview onOpen={open} />}
     </div>
   )
 }
 
-function PathwaySelect({ onChoose }) {
-  return (
-    <main className="select">
-      <section className="intro">
-        <div className="intro-title">
-          <h1>How SIFEM&rsquo;s investments lead to development impact</h1>
-        </div>
-        <div className="intro-body">
-          <p>SIFEM&rsquo;s Theory of Change sets out how its investments and partnerships contribute to long-term development impact, its strategic objectives and the SDGs, through three impact pillars.</p>
-          <p className="intro-hint">Choose a pillar to follow it from inputs to impact.</p>
-        </div>
-      </section>
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 
-      <section className="pillars" aria-label="Impact pillars">
-        {ORDER.map((k) => {
+// Landing: the Theory of Change as one diagram (stages down, pillars across),
+// following the layout of the ToC figure in SIFEM's Business Report.
+function Overview({ onOpen }) {
+  return (
+    <main className="overview">
+      <header className="ov-head">
+        <h1>Theory of Change <span className="nowrap">2025&ndash;28</span></h1>
+        <p>How SIFEM&rsquo;s investments and partnerships contribute to long-term development impact through three pillars. Select any part of a pillar to explore its detail, evidence and indicators.</p>
+      </header>
+
+      <div className="ov">
+        {/* stage labels (desktop) */}
+        <div className="ov-label" style={{ gridRow: '2' }}>Activities and inputs</div>
+        <div className="ov-label" style={{ gridRow: '3 / span 2' }}>Outputs</div>
+        <div className="ov-label" style={{ gridRow: '5 / span 2' }}>Outcomes</div>
+        <div className="ov-label ov-label-last" style={{ gridRow: '7' }}>Impact</div>
+
+        {/* shared inputs */}
+        <section className="ov-shared ov-inputs" style={{ gridRow: '2', order: 1 }}>
+          <span className="ov-stage">Activities and inputs</span>
+          <div className="ov-shared-label">Common to all three pillars</div>
+          <ul>
+            {INPUT_CATEGORIES.map(c => <li key={c.key}><b>{c.title}</b><span>{c.summary}</span></li>)}
+          </ul>
+        </section>
+
+        {ORDER.map((k, col) => {
           const p = PATH[k]
-          return (
-            <button key={k} className="pillar" style={themeVars(p)} onClick={() => onChoose(k)}>
-              <div className="pillar-sdgs">
+          const style = (row, o) => ({ ...themeVars(p), gridColumn: col + 2, gridRow: row, order: 10 + col * 10 + o })
+          const nOut = nodesFor('output', k).length
+          const nOc = nodesFor('outcome', k).length
+          return [
+            <button key={`${k}-h`} className="ov-pillar" style={style(1, 0)} onClick={() => onOpen(k, 0)}>
+              <span className="ov-pillar-name">{p.name}</span>
+              {p.sub && <span className="ov-pillar-sub">{p.sub}</span>}
+            </button>,
+            <button key={`${k}-o`} className="ov-cell" style={style(3, 1)} onClick={() => onOpen(k, 1)}>
+              <span className="ov-stage">Outputs</span>
+              <span className="ov-text">{SUMMARY[`${k}-output`]}</span>
+              <span className="ov-more">View {plural(nOut, 'output')}</span>
+            </button>,
+            <button key={`${k}-c`} className="ov-cell" style={style(5, 2)} onClick={() => onOpen(k, 2)}>
+              <span className="ov-stage">Outcomes</span>
+              <span className="ov-text">{SUMMARY[`${k}-outcome`]}</span>
+              <span className="ov-more">View {plural(nOc, 'outcome')}</span>
+            </button>,
+            <button key={`${k}-i`} className="ov-impact" style={style(7, 3)} onClick={() => onOpen(k, 3)}>
+              <span className="ov-stage">Impact</span>
+              <span className="ov-impact-text">{SUMMARY[`${k}-impact`]}</span>
+              <span className="ov-sdgs">
                 {IMPACT_SDGS[k].map(n => <img key={n} src={SDG[n]} alt={`SDG ${n}: ${SDG_LABELS[n]}`} />)}
-              </div>
-              <h2 className="pillar-name">{p.name}{p.sub && <span> {p.sub}</span>}</h2>
-              <div className="pillar-impact">
-                <div className="pillar-impact-label">Impact</div>
-                <p>{SUMMARY[`${k}-impact`]}</p>
-              </div>
-              <span className="pill pill-outline">Explore this pillar <ArrowRight size={16} strokeWidth={2} aria-hidden /></span>
-            </button>
-          )
+              </span>
+            </button>,
+          ]
         })}
-      </section>
+
+        {/* cross-cutting ecosystem bands */}
+        <section className="ov-shared ov-eco ov-eco-first" style={{ gridRow: '4', order: 50 }}>
+          <span className="ov-stage">Outputs</span>
+          <div className="ov-shared-label">Ecosystem building, across all pillars</div>
+          <p>{ECOSYSTEM.output.summary}</p>
+        </section>
+        <section className="ov-shared ov-eco" style={{ gridRow: '6', order: 51 }}>
+          <span className="ov-stage">Outcomes</span>
+          <div className="ov-shared-label">Ecosystem building, across all pillars</div>
+          <p>{ECOSYSTEM.outcome.summary}</p>
+        </section>
+      </div>
 
       <footer className="foot">
         <span>SIFEM Theory of Change 2025&ndash;28</span>
@@ -86,7 +125,7 @@ function PathwaySelect({ onChoose }) {
   )
 }
 
-function Journey({ pathway, stage, onGo, onNext, onPrev, onBack }) {
+function Journey({ pathway, stage, onGo, onNext, onPrev, onBack, onSwitch }) {
   const p = PATH[pathway]
 
   useEffect(() => { window.scrollTo({ top: 0, behavior: 'smooth' }) }, [stage])
@@ -104,7 +143,16 @@ function Journey({ pathway, stage, onGo, onNext, onPrev, onBack }) {
     <main className="journey" style={themeVars(p)}>
       <div className="pathhead">
         <div className="pathhead-inner">
-          <button className="back-link" onClick={onBack}><ArrowLeft size={15} strokeWidth={2} aria-hidden />All pillars</button>
+          <div className="pathhead-top">
+            <button className="back-link" onClick={onBack}><ArrowLeft size={15} strokeWidth={2} aria-hidden />Overview</button>
+            <div className="switch" role="group" aria-label="Switch pillar">
+              {ORDER.map(k => (
+                <button key={k} className="switch-btn" style={themeVars(PATH[k])} aria-pressed={k === pathway} onClick={() => k !== pathway && onSwitch(k)}>
+                  {PATH[k].name}
+                </button>
+              ))}
+            </div>
+          </div>
           <h1 className="pathname">{p.name}{p.sub && <span> {p.sub}</span>}</h1>
         </div>
       </div>
@@ -142,7 +190,7 @@ function Journey({ pathway, stage, onGo, onNext, onPrev, onBack }) {
           <button className="pill pill-solid" onClick={onNext}>
             {stage < 3
               ? <>Next: {STAGES[stage + 1].step.toLowerCase()} <ArrowRight size={16} strokeWidth={2} aria-hidden /></>
-              : <><RotateCcw size={15} strokeWidth={2} aria-hidden />Explore another pillar</>}
+              : <><RotateCcw size={15} strokeWidth={2} aria-hidden />Back to overview</>}
           </button>
         </div>
       </div>

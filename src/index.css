@@ -25,6 +25,7 @@ h1,h2,h3{color:var(--ink);font-weight:700;margin:0}
 a{color:var(--green)}
 :focus-visible{outline:2px solid var(--blue-2);outline-offset:2px}
 .app{min-height:100vh;display:flex;flex-direction:column}
+.nowrap{white-space:nowrap}
 
 /* ── Top bar (as sifem.ch) ─────────────────────────────────────────────── */
 .topbar{border-bottom:1px solid var(--hair);background:var(--white)}
@@ -34,30 +35,43 @@ a{color:var(--green)}
 .brand-desc{font-size:12.5px;line-height:1.35;font-weight:700;color:var(--ink);letter-spacing:.01em}
 .topbar-title{font-size:15px;font-weight:700;color:var(--ink)}
 
-/* ── Landing ──────────────────────────────────────────────────────────── */
-.select{flex:1;display:flex;flex-direction:column}
-.intro{display:grid;grid-template-columns:5fr 7fr;border-bottom:1px solid var(--hair)}
-.intro-title{background:var(--stone);padding:64px var(--gut) 56px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));border-right:1px solid var(--hair)}
-.intro-title h1{font-size:clamp(30px,3.3vw,46px);line-height:1.06;letter-spacing:-.005em;max-width:15ch}
-.intro-title h1::after{content:"";display:block;width:56px;height:3px;background:var(--green-2);margin-top:26px}
-.intro-body{background:var(--paper);padding:64px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut))) 56px 56px;display:flex;flex-direction:column;justify-content:center}
-.intro-body p{margin:0;font-size:clamp(17px,1.45vw,20px);line-height:1.45;color:var(--ink);max-width:36em}
-.intro-body .intro-hint{margin-top:18px;font-size:15px;color:var(--slate)}
+/* ── Overview (landing) ───────────────────────────────────────────────── */
+.overview{flex:1;display:flex;flex-direction:column}
+.ov-head{max-width:var(--wrap);width:100%;margin:0 auto;padding:48px var(--gut) 36px}
+.ov-head h1{font-size:clamp(30px,3vw,42px);line-height:1.08;letter-spacing:-.005em}
+.ov-head p{margin:14px 0 0;font-size:18px;line-height:1.5;color:var(--text);max-width:44em}
 
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);max-width:var(--wrap);width:100%;margin:0 auto;padding:48px var(--gut) 64px;gap:0}
-.pillar{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--tint);border:0;border-top:8px solid var(--rule);padding:28px 28px 30px;cursor:pointer;min-height:360px;transition:background-color .2s ease}
-.pillar+.pillar{border-left:1px solid var(--white)}
-.pillar:hover{background:var(--tint-strong)}
-.pillar-sdgs{display:flex;gap:6px;margin-bottom:28px}
-.pillar-sdgs img{width:44px;height:44px;display:block}
-.pillar-name{font-size:24px;line-height:1.15;letter-spacing:-.005em;min-height:2.9em}
-.pillar-name span{display:block;font-size:17px;font-weight:400;color:var(--accent-ink);margin-top:4px}
-.pillar-impact{margin:26px 0 30px;padding-top:16px;border-top:1px solid var(--tint-strong)}
-.pillar:hover .pillar-impact{border-top-color:var(--rule)}
-.pillar-impact-label{font-size:14px;font-weight:700;color:var(--accent)}
-.pillar-impact p{margin:4px 0 0;font-size:17px;line-height:1.4;color:var(--ink)}
-.pillar .pill{margin-top:auto}
-.pillar:hover .pill-outline{background:var(--ink);color:var(--white)}
+.ov{max-width:var(--wrap);width:100%;margin:0 auto;padding:0 var(--gut) 64px;display:grid;grid-template-columns:132px repeat(3,minmax(0,1fr));column-gap:12px;row-gap:12px}
+/* stage labels with a flow line running down the left */
+.ov-label{grid-column:1;position:relative;padding:14px 0 0 20px;font-size:14px;font-weight:700;color:var(--ink)}
+.ov-label::before{content:"";position:absolute;left:4px;top:20px;bottom:-12px;border-left:1px solid var(--hair-strong)}
+.ov-label::after{content:"";position:absolute;left:0;top:16px;width:9px;height:9px;background:var(--ink)}
+.ov-label-last::before{bottom:auto;height:0}
+
+.ov-stage{display:none}
+.ov-pillar{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;border-top:6px solid var(--rule);padding:12px 2px 6px;cursor:pointer}
+.ov-pillar-name{font-size:19px;font-weight:700;line-height:1.2;color:var(--ink)}
+.ov-pillar-sub{font-size:15px;color:var(--accent-ink);margin-top:2px}
+.ov-pillar:hover .ov-pillar-name{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+
+.ov-cell{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--tint);border:0;padding:18px 20px 16px;cursor:pointer;font-size:15px;line-height:1.5;color:var(--text);transition:background-color .15s ease}
+.ov-cell:hover{background:var(--tint-strong)}
+.ov-text{flex:1}
+.ov-more{margin-top:14px;font-size:14px;font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.ov-impact{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--accent-dark);border:0;padding:22px 20px 20px;cursor:pointer;color:var(--white);transition:background-color .15s ease}
+.ov-impact:hover{background:var(--accent)}
+.ov-impact-text{flex:1;font-size:21px;font-weight:700;line-height:1.2}
+.ov-sdgs{display:flex;flex-wrap:wrap;gap:5px;margin-top:20px}
+.ov-sdgs img{width:38px;height:38px;display:block}
+
+.ov-shared{grid-column:2 / span 3;background:var(--paper);border-left:3px solid var(--stone-2);padding:14px 20px 16px}
+.ov-shared-label{font-size:13px;font-weight:700;color:var(--slate);margin-bottom:6px}
+.ov-shared p{margin:0;font-size:15px;line-height:1.5;color:var(--text);max-width:60em}
+.ov-inputs{background:var(--white);border:1px solid var(--hair);border-left:3px solid var(--ink)}
+.ov-inputs ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ov-inputs li{display:flex;flex-direction:column;gap:4px;font-size:14.5px;line-height:1.45;color:var(--text)}
+.ov-inputs b{color:var(--ink);font-size:15px}
 
 .foot{margin-top:auto;background:var(--ink);color:#C1CFDE;font-size:13px;display:flex;justify-content:space-between;gap:16px;padding:22px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)))}
 .foot a{color:#fff;text-decoration:none}
@@ -76,6 +90,11 @@ a{color:var(--green)}
 .journey{flex:1;display:flex;flex-direction:column;overflow-x:clip}
 .pathhead{background:var(--tint);border-bottom:1px solid var(--tint-strong)}
 .pathhead-inner{max-width:var(--wrap);margin:0 auto;padding:22px var(--gut) 26px}
+.pathhead-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.switch{display:flex;gap:4px}
+.switch-btn{background:none;border:0;border-bottom:2px solid transparent;padding:4px 8px;font-size:13.5px;color:var(--slate);cursor:pointer}
+.switch-btn:hover{color:var(--ink);border-bottom-color:var(--rule)}
+.switch-btn[aria-pressed="true"]{color:var(--ink);font-weight:700;border-bottom-color:var(--rule);cursor:default}
 .back-link{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;font-size:14px;color:var(--slate);cursor:pointer}
 .back-link:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .pathname{margin-top:12px;font-size:clamp(26px,2.6vw,36px);line-height:1.1;letter-spacing:-.005em}
@@ -179,13 +198,19 @@ li+li .tab{margin-left:0}
 }
 @media (max-width:860px){
   :root{--gut:20px}
-  .intro{grid-template-columns:1fr}
-  .intro-title{padding:40px var(--gut) 36px;border-right:0;border-bottom:1px solid var(--hair)}
-  .intro-body{padding:28px var(--gut) 32px}
-  .pillars{grid-template-columns:1fr;gap:16px;padding:28px var(--gut) 40px}
-  .pillar+.pillar{border-left:0}
-  .pillar{min-height:0}
-  .pillar-name{min-height:0}
+  .ov{grid-template-columns:1fr;row-gap:0;padding-bottom:40px}
+  .ov>*{grid-column:1!important;grid-row:auto!important}
+  .ov-label{display:none}
+  .ov-stage{display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px}
+  .ov-impact .ov-stage{color:var(--tint-strong)}
+  .ov-shared .ov-stage{color:var(--slate)}
+  .ov-pillar{margin-top:28px;margin-bottom:8px}
+  .ov-cell,.ov-impact{margin-top:6px}
+  .ov-inputs{margin-bottom:4px}
+  .ov-eco-first{margin-top:28px!important}
+  .ov-eco{margin-top:6px}
+  .ov-inputs ul{grid-template-columns:1fr;gap:12px}
+  .switch{display:none}
   .impact{grid-template-columns:1fr}
   .impact-statement{padding:28px 24px 32px}
   .impact-sdgs{padding:24px}

@@ -50,7 +50,7 @@ export const INPUT_CATEGORIES = [
 ]
 
 export const SUMMARY = {
-  'input': `Every pathway starts from the same foundation: SIFEM's core activities and the capital, expertise and partnerships it brings to each investment.`,
+  'input': `Every pillar starts from the same foundation: SIFEM's core activities and the capital, expertise and partnerships it brings to each investment.`,
   'economic-output':  `Capital is channelled to SMEs through funds and financial institutions, enabling enterprise investment, expansion, skills development, and improved labour and management practices.`,
   'economic-outcome': `Enterprises grow and formalise, productivity rises, and working conditions improve, leading to stronger local value creation and the creation of more and better jobs.`,
   'economic-impact':  `Sustainable and inclusive economic growth, and decent work.`,
