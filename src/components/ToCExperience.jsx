@@ -18,7 +18,7 @@ function TopBar({ onHome, showTitle }) {
           <img className="brand-logo" src={LOGO} alt="SIFEM" />
           <span className="brand-desc">Swiss Investment Fund<br />for Emerging Markets</span>
         </button>
-        {showTitle && <div className="topbar-title">Theory of Change 2025&ndash;28</div>}
+        {showTitle && <div className="topbar-title">Theory of Change</div>}
       </div>
     </header>
   )
@@ -54,7 +54,7 @@ function Overview({ onOpen }) {
   return (
     <main className="overview">
       <header className="ov-head">
-        <h1>Theory of Change <span className="nowrap">2025&ndash;28</span></h1>
+        <h1>Theory of Change</h1>
         <p>How SIFEM&rsquo;s investments and partnerships contribute to long-term development impact through three pillars. Select any part of a pillar to explore its detail, evidence and indicators.</p>
       </header>
 
@@ -118,7 +118,7 @@ function Overview({ onOpen }) {
       </div>
 
       <footer className="foot">
-        <span>SIFEM Theory of Change 2025&ndash;28</span>
+        <span>SIFEM Theory of Change</span>
         <a href="https://www.sifem.ch" target="_blank" rel="noopener noreferrer">www.sifem.ch</a>
       </footer>
     </main>
